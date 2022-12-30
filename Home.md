@@ -3,6 +3,9 @@ Welcome to the MotiQ wiki! In this Wiki, we provide additional guidelines to set
 
 _Please note that the MotiQ wiki is a lively platform and more content and functions of the wiki will be realized in the future!_
 
-## Content overview
+## Wiki pages:
+### Getting started
+- [Installing FIJI/ImageJ and MotiQ on your computer](https://github.com/hansenjn/MotiQ/wiki/Installation)
+
 ### Optimizing settings
-- Step-by-step guide to find good MotiQ thresholder settings
+- [Step-by-step guide to find good MotiQ thresholder settings](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-Thresholder-Settings)
