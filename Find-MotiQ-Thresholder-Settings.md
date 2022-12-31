@@ -50,5 +50,11 @@ This guide shows you how to manually find good / better settings for MotiQ thres
 20.	Repeat the tries from step 2 in this section for other images and make sure your selected type of settings also applies well to other images in your data set. If this is the case, this step is finished. If this is not the case, you need to try to customize the settings in a way that you can process all your images with the same settings.
 
 ## Notes
-### Note 1 - what is a good "threshold"?
-_Will be written soon_
+### Note 1 - what is a "good threshold"?
+A "good threshold" correctly distinguishes foreground from background pixels and thus, can be well applied for "segmentation" of the image. A good threshold / a good segmentation means that the detected, foreground pixels represent pixels belonging to the object of interest (i.e., cells) whereas the non-detected, background pixels are pixels that do not refer to any object of interest. 
+
+For the MotiQ analysis, it is acceptable if the foreground pixels also contain some pixels that should be rather considered as background pixels under the two following circumstances:
+
+1.   If those pixels are directly adjacent to the cell pixels they may help to connect membrane protrusions and in that case are even advantageous: As they can thicken cell processes, they aid in detecting also cell processes that have very faint or noisy signals, hardly distinguishable from the background. 
+
+2.   If the falsely as foreground detected pixels are representing small islands of very few pixels (e.g., 1-10) whereas the cell size is much larger, the segmentation is still acceptable, since small objects can be selected by the user to be omitted in the particle filtering step inbuilt in MotiQ 2D or 3D Analyzer. This filtering is controlled by the settings “Minimum particle area” (2D) or “Minimum particle volume” (3D). You can set a value at this parameter that is higher than the maximum number of pixels / voxels that you observe for such small particles emerging from falsely as foreground detected pixels and in turn, they will be removed by MotiQ 2D or 3D Analyzer.
