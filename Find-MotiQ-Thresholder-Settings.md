@@ -12,7 +12,7 @@ This guide shows you how to manually find good / better settings for MotiQ thres
 2.	If you are analyzing a 3D image (which would contain multiple “slices”), create a maximum projection by clicking on the menu entry “Image > Stacks > Z Project…” in FIJI, select “Max Intensity” as Projection type (if not already selected), and press OK. Proceed on the following steps with the upcoming “MAX…” image window.
 3.	Launch the “Threshold” dialog via the menu entry “Image > Adjust > Threshold…”
 4.	Now those regions in the image will be marked red that the selected threshold will pick up as “macrophage pixels”
-5.	Open the selection box where “Default” is written and try to find a "good threshold algorithm" (see [Note 1](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-Thresholder-Settings/_edit#note-1---what-is-a-good-threshold) below) that detects “macrophage pixels” but not background pixels from the list of available thresholds (e.g., Huang, Triangle, MinError).
+5.	Open the selection box where “Default” is written and try to find a "good threshold algorithm" (see [Note 1](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-Thresholder-Settings#note-1---what-is-a-good-threshold) below) that detects “macrophage pixels” but not background pixels from the list of available thresholds (e.g., Huang, Triangle, MinError).
 
 <p align="center">
    <img src="https://user-images.githubusercontent.com/27991883/210097229-290eb981-47ad-4c5d-80c6-d480f6079535.png" width = 200>
