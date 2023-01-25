@@ -7,3 +7,6 @@ _Please note that the MotiQ wiki is a lively platform and more content and funct
 
 ## Optimizing settings
 - [Step-by-step guide to find good MotiQ thresholder settings](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-Thresholder-Settings)
+
+## Troubleshooting and problems
+- MotiQ 3D reports `No 3D visualization generated`. What to do now? Answers and explanations provided [here](https://github.com/hansenjn/MotiQ/wiki/3D-visualizations-missing).
