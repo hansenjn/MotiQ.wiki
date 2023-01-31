@@ -60,7 +60,7 @@ This guide shows you how to manually find good / better settings for MotiQ thres
 
 ---
 
-9.	If it was difficult or impossible to find a good threshold, scale down the image by clicking on the menu entry “Image > Scale …”. In the upcoming “Scale” dialog, select an “X Scale:” of 0.5, a “Y Scale:” of 0.5, check the box “Average when downsizing”, leave all other settings to default, and press “OK”. A window will pop up showing a downscaled version of the image. 
+9.	If it was difficult or impossible to find a good threshold, scale down the image by clicking on the menu entry “Image > Scale …”. In the upcoming “Scale” dialog (see also [Note 2](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-Thresholder-Settings#note-2---understanding-why-down-scaling-and-adjusting-minmax-displayed-value8-bit-conversion-can-help-with-the-segmentation)), select an “X Scale:” of 0.5, a “Y Scale:” of 0.5, check the box “Average when downsizing”, leave all other settings to default, and press “OK”. A window will pop up showing a downscaled version of the image. 
 
 <p align="center">
    <i>Do not change the values width height or depth from the default values given in your specific dialog! They may be different from the values in this screenshot, but this would still be correct.</i>
