@@ -8,50 +8,175 @@ This guide shows you how to manually find good / better settings for MotiQ thres
 1.	Launch FIJI or ImageJ
 2.	Open a representative image from your data set to be analyzed.
 ---
+3.	OPTIONAL: If your image is a multi-channel image, note that MotiQ can only process single-channel images. In that case you need to split it first for the test here and also for MotiQ analysis. 
 
-2.	If you are analyzing a 3D image (which would contain multiple “slices”), create a maximum projection by clicking on the menu entry “Image > Stacks > Z Project…” in FIJI, select “Max Intensity” as Projection type (if not already selected), and press OK. Proceed on the following steps with the upcoming “MAX…” image window.
-3.	Launch the “Threshold” dialog via the menu entry “Image > Adjust > Threshold…”
-4.	Now those regions in the image will be marked red that the selected threshold will pick up as “macrophage pixels”
-5.	Open the selection box where “Default” is written and try to find a "good threshold algorithm" (see [Note 1](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-Thresholder-Settings#note-1---what-is-a-good-threshold) below) that detects “macrophage pixels” but not background pixels from the list of available thresholds (e.g., Huang, Triangle, MinError).
+	Your image is a multi-channel if it shows a C bar in FIJI, which allows you to swap between channels:
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215817608-aff397f9-6327-414c-b63d-a17abd67e6b1.PNG" width = 240>
+</p>
+	To split the channels go to Image > Color > Split Channels ... in FIJI:
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215818401-da265190-c483-439f-9b3c-2d34de30256e.png" width = 480>
+</p>
+	Now you need to select the window for the channel you aim to reconstruct the cells from and proceed with this one.
+
+---
+4.	If you are analyzing a 3D image (which would contain multiple “slices”), create a maximum projection by clicking on the menu entry “Image > Stacks > Z Project…” in FIJI, select “Max Intensity” as Projection type (if not already selected), do not change the values for Start and Stop slice, and press OK. Proceed on the following steps with the “MAX…” image window that is produced now.
 
 <p align="center">
-   <img src="https://user-images.githubusercontent.com/27991883/210097229-290eb981-47ad-4c5d-80c6-d480f6079535.png" width = 200>
+   <img src="https://user-images.githubusercontent.com/27991883/215819189-c0ef70a2-e14a-42b0-b2f1-8678b93136e0.png" width = 200>
 </p>
 
-6.	If finding a "good threshold algorithm" (see [Note 1](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-Thresholder-Settings/_edit#note-1---what-is-a-good-threshold) below) was not successful, continue at 7. If it was successful, note down to set the following settings in MotiQ thresholder: Set “1.0” at the setting “Scale down reference image for calculation”, disable the checkbox “Convert input and reference image…”, note down the best threshold method to use it at the setting “Threshold algorithm”. Continue at step 20.
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215820034-11672acf-cf8e-441c-9513-00d10a9a5716.png" width = 520>
+</p>
+
+5.	Launch the “Threshold” dialog via the menu entry “Image > Adjust > Threshold…”
+6.	Now those regions in the image will be marked red that the selected threshold will pick up as “macrophage pixels”
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215820457-122aa5df-0972-4392-b02e-00b4c9dbcfd0.png" width = 480>
+</p>
+
+7.	Open the selection box where “Default” is written and try to find a "good threshold algorithm" (see [Note 1](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-Thresholder-Settings#note-1---what-is-a-good-threshold) below) that detects “macrophage pixels” but not background pixels from the list of available thresholds (e.g., Huang, Triangle, MinError).
+
+<p align="center">
+   <i>In the following example images you can see that for the tested image "Huang" seems to detect all processes, whereas "Li" and "Otsu" do not detect all processes of the cell. "MinError" seems to detect slightly too much,more than just the pixels belonging to the processes.</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/210097229-290eb981-47ad-4c5d-80c6-d480f6079535.png" width = 200>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215820750-928b3fe8-5f11-4dd9-a82b-ad428d0f8d6f.png" width = 500>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215820848-f573f547-2034-4260-a3b6-c68e4d03862f.png" width = 500>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215820921-ef9284b6-fa7a-4e4b-af5a-c3fd5d11588a.png" width = 500>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215821693-4b148a83-de48-430b-afb5-2bdb571ce606.png" width = 500>
+   <br>
+</p>
+
+
+8.	If finding a "good threshold algorithm" (see [Note 1](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-Thresholder-Settings/_edit#note-1---what-is-a-good-threshold) below) was not successful, continue at 9. If it was successful, note down to set the following settings in MotiQ thresholder: Set “1.0” at the setting “Scale down reference image for calculation”, disable the checkbox “Convert input and reference image…”, note down the best threshold method to use it at the setting “Threshold algorithm”. Continue at step 22.
 
 ---
 
-7.	If it was difficult or impossible to find a good threshold, scale down the image by clicking on the menu entry “Image > Scale …”. In the upcoming “Scale” dialog, select an “X Scale:” of 0.5, a “Y Scale:” of 0.5, check the box “Average when downsizing”, and press “OK”. A window will pop up showing a downscaled version of the image. 
-8.	Run step 5 on the downscaled image window and try to find a good threshold method. If this is not successful continue here at step 9. If this is successful, note down the following MotiQ thresholder settings: Set “0.5” at the setting “Scale down reference image for calculation”, disable the checkbox “Convert input and reference image…”, note down the best threshold method to use it at the setting “Threshold algorithm”. Continue at 20. 
+9.	If it was difficult or impossible to find a good threshold, scale down the image by clicking on the menu entry “Image > Scale …”. In the upcoming “Scale” dialog, select an “X Scale:” of 0.5, a “Y Scale:” of 0.5, check the box “Average when downsizing”, leave all other settings to default, and press “OK”. A window will pop up showing a downscaled version of the image. 
+
+<p align="center">
+   <i>Do not change the values width height or depth from the default values given in your specific dialog! They may be different from the values in this screenshot, but this would still be correct.</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215823284-7f93e62d-a12a-456c-b609-8704b8ff3a06.png" width = 200>
+   <img src="https://user-images.githubusercontent.com/27991883/215823646-6e18da4b-7f91-426f-9e17-6d9a751be39a.png" width = 800>
+</p>
+
+10.	Run step 5-7 on the downscaled image window and try to find a good threshold method. If this is not successful continue here at step 11. If this is successful, note down the following MotiQ thresholder settings: Set “0.5” at the setting “Scale down reference image for calculation”, disable the checkbox “Convert input and reference image…”, note down the best threshold method to use it at the setting “Threshold algorithm”. Continue at 22.
+
+<p align="center">
+   <i>Testing threshold algorithms for the down-scaled example image. MinError detects too many pixels, Otsu too few pixels, Huang seems to detect most pixels belonging to the cell and almost no background pixels.</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215824215-7ca14eb2-a3bc-47ee-8c20-c4ea8541cbe5.png" width = 800>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215824155-2c73b4c8-e747-4e32-92f3-27abd3d40d80.png" width = 800>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215824360-a03ff813-37c5-4ac1-b4d4-8d4582cf9f36.png" width = 800>
+</p>
+ 
+_Note: To understand why and how downscaling can help in image segmentation, please see the supplementary notes and figures in the [original MotiQ publication](https://doi.org/10.1091/mbc.E21-11-0585)._
 
 ---
 
-9.	Close the window with the downscaled image.
-10.	Go to the menu entry “Analyze > Set Measurements…” and make sure the box “Min & max gray value” is checked. Press “OK”
-11.	Click on the window generated in step 2 (the window name starts with “MAX…”).
-12.	Press “M” on the keyboard. A table will pop up showing the Min and Max gray value in your image. Note down the Min and Max value.
-13.	Click on the menu entry “Image > Adjust > Brightness & Contrast”. In the upcoming “B&C” dialog, click “Set” and enter the Min and Max value noted down in 12 here as “Minimum displayed value” and “Maximum displayed value”, respectively.
-14.	Press “OK” in the “Set Display Range” dialog.
-15.	Press “Apply” in the “B&C” dialog.
-16.	Click on the menu entry “Image > Type > 8-bit”
-17.	Run step 5 on this image and try to find a good threshold method. If this is not successful, continue at 18. Otherwise, note down the following settings for MotiQ thresholder: Set “1.0” at the setting “Scale down reference image for calculation”, enable the checkbox “Convert input and reference image…”, note down the best threshold method to use it at the setting “Threshold algorithm”. Note that when applying the option “Convert input and reference image…” you may not draw any conclusions from the intensity parameters determined by MotiQ later! Continue at 20.
+11.	Close the window with the down-scaled image.
+12.	Go to the menu entry “Analyze > Set Measurements…” and make sure the box “Min & max gray value” is checked. Press “OK”
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215827515-33d27199-1e15-4103-b806-01dc87ef9cb6.png" width = 300>
+</p>
+
+13.	Click on the window generated in step 4 (the window name starts with “MAX…”).
+14.	Press “M” on the keyboard. A table will pop up showing the Min and Max gray value in your image. Note down the Min and Max value.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215828489-35791788-bd7b-4327-9d51-d5f397f9bc55.png" width = 650>
+</p>
+
+15.	Click on the menu entry “Image > Adjust > Brightness & Contrast”. In the upcoming “B&C” dialog, click “Set” and enter the Min and Max value noted down in 15 here as “Minimum displayed value” and “Maximum displayed value”, respectively.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215828815-b9965cb6-565a-4364-b496-5fb2d2470aee.png" width = 650>
+</p>
+
+16.	Press “OK” in the “Set Display Range” dialog.
+17.	Press “Apply” in the “B&C” dialog. If a dialog appears that asks you to apply to all slice images (similar to the following screenshot), press OK in this dialog.
+
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215829020-46364653-be21-415d-9d15-7e59e1f00a6a.png" width = 200>
+</p>
+
+
+18.	Click on the menu entry “Image > Type > 8-bit”. 
+
+<p align="center">
+   <i>This will change the image to save the pixel data in the 8-bit range, which you can verify in the top of the image.
+   </i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215829630-f841974c-9312-4051-8d17-279b7af364e0.png" width = 400>
+</p>
+
+19.	Run step 5-7 on this image and try to find a good threshold method. If this is not successful, continue at 20. Otherwise, note down the following settings for MotiQ thresholder: Set “1.0” at the setting “Scale down reference image for calculation”, enable the checkbox “Convert input and reference image…”, note down the best threshold method to use it at the setting “Threshold algorithm”. Note that when applying the option “Convert input and reference image…” you may not draw any conclusions from the intensity parameters determined by MotiQ later! Continue at 22.
+
+<p align="center">
+   <i>Testing threshold algorithms for the down-scaled example image. MinError detects too many pixels, Li or Otsu too few pixels, Huang seems to detect most pixels belonging to the cell and almost no background pixels.</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215830074-dedd22be-732f-41f6-b762-b25e460ceee8.png" width = 700>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215830248-0ad9910d-7dd3-4648-99a0-3a256d6c7f18.png" width = 700>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215829924-ca1aa19a-8792-4adb-ab9c-e86b537e59c1.png" width = 700>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215829840-203a64db-722e-437b-811f-123525c61a3b.png" width = 700>
+</p>
 
 ---
 
-18.	Apply step 7 onto the current image, run step 5 on the downscaled image coming up, and try to find a good threshold method (see Note X). If this is not successful continue at 19. Otherwise, note down the following settings for MotiQ thresholder: Set “0.5” at the setting “Scale down reference image for calculation”, enable the checkbox “Convert input and reference image…”, note down the best threshold method to use it at the setting “Threshold algorithm”. Note that when applying the option “Convert input and reference image…” you may not draw any conclusions from the intensity parameters determined by MotiQ later! Continue at 20.
+20.	Apply step 9 onto the current image, run step 5-7 on the downscaled image coming up, and try to find a good threshold method (see Note X). If this is not successful continue at 21. Otherwise, note down the following settings for MotiQ thresholder: Set “0.5” at the setting “Scale down reference image for calculation”, enable the checkbox “Convert input and reference image…”, note down the best threshold method to use it at the setting “Threshold algorithm”. Note that when applying the option “Convert input and reference image…” you may not draw any conclusions from the intensity parameters determined by MotiQ later! Continue at 22.
 
 ---
 
-19.	Since all tries to find good settings for MotiQ thresholder failed, we can try to apply manual pre-processing methods. Close all windows except for the original window from which you made the maximum intensity projection. Blur this image by clicking on the menu entry “Process > Filter > Gaussian Blur”, select a Radius of 2 px, and press OK. Now repeat all steps from 2-18 on this image and if one of the tries is successful, you note down the settings and you will need to process all files before applying them to the workflow in 3 with the Gaussian Blur as you did in this step and override the .tif files with the blurred versions. Continue at 20.
+21.	Since all tries to find good settings for MotiQ thresholder failed, we can try to apply manual pre-processing methods. Close all windows except for the original window from which you made the maximum intensity projection. Blur this image by clicking on the menu entry “Process > Filter > Gaussian Blur”, select a Radius of 2 px, and press OK. Now repeat all steps from 2-18 on this image and if one of the tries is successful, you note down the settings and you will need to process all files before applying them to the workflow in 3 with the Gaussian Blur as you did in this step and override the .tif files with the blurred versions. Continue at 20.
 
 ---
 
-20.	Repeat the tries from step 2 in this section for other images and make sure your selected type of settings also applies well to other images in your data set. If this is the case, this step is finished. If this is not the case, you need to try to customize the settings in a way that you can process all your images with the same settings.
+22.	Repeat the tries from step 2 in this section for other images and make sure your selected type of settings also applies well to other images in your data set. If this is the case, this step is finished. If this is not the case, you need to try to customize the settings in a way that you can process all your images with the same settings.
 
 ## Notes
 ### Note 1 - what is a "good threshold"?
 A "good threshold" correctly distinguishes foreground from background pixels and thus, can be well applied for "segmentation" of the image. A good threshold / a good segmentation means that the detected, foreground pixels represent pixels belonging to the object of interest (i.e., cells) whereas the non-detected, background pixels are pixels that do not refer to any object of interest. 
+
+Here are a few example images with good and bad thresholds:
+
+<p align="center">
+   <b><i>Example 1:</i></b>
+   <br>
+   <i>Original image:</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215831486-2c242900-b90d-4be2-af73-702ed4eb15ae.png" width = 300>
+   <br><br>
+   <i>Good segmentation</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215831862-c0066f62-83e4-44af-9479-e92fc3f506ea.png" width = 300>
+   <img src="https://user-images.githubusercontent.com/27991883/215832157-7d31956c-228d-4f22-a283-1522eb60691a.png" width = 300>
+   <br><br>
+   <i>Bad segmentation - Problem: Many background pixels detected as foreground pixels</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215831631-3533ba6f-1ad3-4e5c-9533-09991997387b.png" width = 300>
+   <br><br>
+   <i>Bad segmentation - Problem: Many foreground pixels detected as background pixels (blue arrows highlight wrong-classified pixels in the challenging image)</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215831666-d2828321-c968-49e1-9147-830b23a26bdc.png" width = 300>
+   <img src="https://user-images.githubusercontent.com/27991883/215831773-6bc622a9-ac87-4600-ae36-6082ff605879.png" width = 300>
+   <img src="https://user-images.githubusercontent.com/27991883/215832066-1384015f-0bc3-4f44-9944-6bdfcb681667.png" width = 300>
+</p>
 
 For the MotiQ analysis, it is acceptable if the foreground pixels also contain some pixels that should be rather considered as background pixels under the two following circumstances:
 
