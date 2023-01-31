@@ -153,11 +153,15 @@ A "good threshold" correctly distinguishes foreground from background pixels and
 
 Note also that for the MotiQ analysis, it is acceptable if the foreground pixels also contain some pixels that should be rather considered as background pixels under the two following circumstances:
 
-1.   If those pixels are directly adjacent to the cell pixels they may help to connect membrane protrusions and in that case are even advantageous: As they can thicken cell processes, they aid in detecting also cell processes that have very faint or noisy signals, hardly distinguishable from the background. 
+1.   If those pixels are directly adjacent to the cell pixels (e.g., brown and yellow arrows in the example segmentation below), they may help to connect membrane protrusions (e.g., yellow arrow in example image below) and in that case are even advantageous: As they can thicken cell processes, they aid in detecting and connecting also cell processes that have very faint or noisy signals, hardly distinguishable from the background. 
 
-2.   If the falsely as foreground detected pixels are representing small islands of very few pixels (e.g., 1-10) whereas the cell size is much larger, the segmentation is still acceptable, since small objects can be selected by the user to be omitted in the particle filtering step inbuilt in MotiQ 2D or 3D Analyzer. This filtering is controlled by the settings “Minimum particle area” (2D) or “Minimum particle volume” (3D). You can set a value at this parameter that is higher than the maximum number of pixels / voxels that you observe for such small particles emerging from falsely as foreground detected pixels and in turn, they will be removed by MotiQ 2D or 3D Analyzer.
+2.   If the falsely as foreground detected pixels are representing small islands of very few pixels (e.g., 1-10 pixels, see blue arrows in example segmentation below) whereas the cell size is much larger, the segmentation is still acceptable, since small objects can be selected by the user to be omitted in the particle filtering step inbuilt in MotiQ 2D or 3D Analyzer. This filtering is controlled by the settings “Minimum particle area” (2D) or “Minimum particle volume” (3D) (e.g., ![image](https://user-images.githubusercontent.com/27991883/215863556-24f2b221-8616-42c7-a715-1f1fff0bcf1f.png)). You can set a value at this parameter that is higher than the maximum number of pixels / voxels that you observe for such small particles emerging from falsely as foreground detected pixels and in turn, they will be removed by MotiQ 2D or 3D Analyzer.
 
-Here are a few example images with good and bad thresholds:
+<p align="center">
+   <i></i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215862278-2fa3892d-f2cf-46bb-bdd6-b14ea9be4744.PNG" width = 300>
+</p>
 
 #### Example 1
 
