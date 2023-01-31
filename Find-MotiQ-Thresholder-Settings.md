@@ -149,13 +149,19 @@ This guide shows you how to manually find good / better settings for MotiQ thres
 
 ## Notes
 ### Note 1 - what is a "good threshold"?
-A "good threshold" correctly distinguishes foreground from background pixels and thus, can be well applied for "segmentation" of the image. A good threshold / a good segmentation means that the detected, foreground pixels represent pixels belonging to the object of interest (i.e., cells) whereas the non-detected, background pixels are pixels that do not refer to any object of interest. 
+A "good threshold" correctly distinguishes foreground from background pixels and thus, can be well applied for "segmentation" of the image. A good threshold / a good segmentation means that the detected, foreground pixels represent pixels belonging to the object of interest (i.e., cells) whereas the non-detected, background pixels are pixels that do not refer to any object of interest. You will find a few examples further below in this Note.
+
+Note also that for the MotiQ analysis, it is acceptable if the foreground pixels also contain some pixels that should be rather considered as background pixels under the two following circumstances:
+
+1.   If those pixels are directly adjacent to the cell pixels they may help to connect membrane protrusions and in that case are even advantageous: As they can thicken cell processes, they aid in detecting also cell processes that have very faint or noisy signals, hardly distinguishable from the background. 
+
+2.   If the falsely as foreground detected pixels are representing small islands of very few pixels (e.g., 1-10) whereas the cell size is much larger, the segmentation is still acceptable, since small objects can be selected by the user to be omitted in the particle filtering step inbuilt in MotiQ 2D or 3D Analyzer. This filtering is controlled by the settings “Minimum particle area” (2D) or “Minimum particle volume” (3D). You can set a value at this parameter that is higher than the maximum number of pixels / voxels that you observe for such small particles emerging from falsely as foreground detected pixels and in turn, they will be removed by MotiQ 2D or 3D Analyzer.
 
 Here are a few example images with good and bad thresholds:
 
+#### Example 1
+
 <p align="center">
-   <b><i>Example 1:</i></b>
-   <br>
    <i>Original image:</i>
    <br>
    <img src="https://user-images.githubusercontent.com/27991883/215831486-2c242900-b90d-4be2-af73-702ed4eb15ae.png" width = 300>
@@ -176,12 +182,29 @@ Here are a few example images with good and bad thresholds:
    <img src="https://user-images.githubusercontent.com/27991883/215832066-1384015f-0bc3-4f44-9944-6bdfcb681667.png" width = 300>
 </p>
 
-For the MotiQ analysis, it is acceptable if the foreground pixels also contain some pixels that should be rather considered as background pixels under the two following circumstances:
 
-1.   If those pixels are directly adjacent to the cell pixels they may help to connect membrane protrusions and in that case are even advantageous: As they can thicken cell processes, they aid in detecting also cell processes that have very faint or noisy signals, hardly distinguishable from the background. 
+#### Example 2
 
-2.   If the falsely as foreground detected pixels are representing small islands of very few pixels (e.g., 1-10) whereas the cell size is much larger, the segmentation is still acceptable, since small objects can be selected by the user to be omitted in the particle filtering step inbuilt in MotiQ 2D or 3D Analyzer. This filtering is controlled by the settings “Minimum particle area” (2D) or “Minimum particle volume” (3D). You can set a value at this parameter that is higher than the maximum number of pixels / voxels that you observe for such small particles emerging from falsely as foreground detected pixels and in turn, they will be removed by MotiQ 2D or 3D Analyzer.
+<p align="center">
+   <i>Original image:</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215834683-7282b95d-6bb7-4903-a21f-e5c00347ee97.png" width = 400>
+   <br><br>
+   <i>Good segmentations. Note that the second shown segmentation is not optimal since there are gaps within processes where the pixels are not perfectly connected (see blue arrow for example gap). This will make automated detection hard and require manual cropping of individual cells with MotiQ Cropper before using MotiQ Thresholder.</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215834766-5de82acb-5112-462e-9567-0dd1a030bb65.png" width = 400>
+   <img src="https://user-images.githubusercontent.com/27991883/215835035-ef6dda46-f4c4-4350-b136-17a966113431.png" width = 400>
+   <br><br>
+   <i>A great segmentation although it does not seem like is the following. It seems to detect too much but when looking at an individual plane segmented with the same threshold value, it looks great. The small background patches falsely detected as foreground can be filtered out with a size filter and the rough edges are no problem if a Gaussian sigma is set high enough in MotiQ 3D Analyzer before skeletonization. To see how you can check whether a threshold algorithm you test on a maximum projection looks on a stack image, see Note 3 below.</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215835604-e3a92274-8a37-42d8-8c3c-e9b4c55afa0f.png" width = 800>
+   <br><br>
+   <i>Bad segmentation - Problem: Many foreground pixels detected as background pixels (blue arrows highlight wrong-classified pixels in the challenging image)</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/215834797-eeb69584-cccb-4924-9040-1eed280b0f4b.png" width = 400>
+</p>
 
+---
 
 ### Note 2 - understanding why down-scaling and adjusting min/max displayed value+8-bit conversion can help with the segmentation
 Please see the supplementary notes and figures in the [original MotiQ publication](https://doi.org/10.1091/mbc.E21-11-0585), which provide more details.
