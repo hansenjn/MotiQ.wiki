@@ -81,8 +81,6 @@ This guide shows you how to manually find good / better settings for MotiQ thres
    <img src="https://user-images.githubusercontent.com/27991883/215824360-a03ff813-37c5-4ac1-b4d4-8d4582cf9f36.png" width = 800>
 </p>
  
-_Note: To understand why and how downscaling can help in image segmentation, please see the supplementary notes and figures in the [original MotiQ publication](https://doi.org/10.1091/mbc.E21-11-0585)._
-
 ---
 
 11.	Close the window with the down-scaled image.
@@ -183,3 +181,8 @@ For the MotiQ analysis, it is acceptable if the foreground pixels also contain s
 1.   If those pixels are directly adjacent to the cell pixels they may help to connect membrane protrusions and in that case are even advantageous: As they can thicken cell processes, they aid in detecting also cell processes that have very faint or noisy signals, hardly distinguishable from the background. 
 
 2.   If the falsely as foreground detected pixels are representing small islands of very few pixels (e.g., 1-10) whereas the cell size is much larger, the segmentation is still acceptable, since small objects can be selected by the user to be omitted in the particle filtering step inbuilt in MotiQ 2D or 3D Analyzer. This filtering is controlled by the settings “Minimum particle area” (2D) or “Minimum particle volume” (3D). You can set a value at this parameter that is higher than the maximum number of pixels / voxels that you observe for such small particles emerging from falsely as foreground detected pixels and in turn, they will be removed by MotiQ 2D or 3D Analyzer.
+
+
+### Note 2 - understanding why down-scaling and adjusting min/max displayed value+8-bit conversion can help with the segmentation
+Please see the supplementary notes and figures in the [original MotiQ publication](https://doi.org/10.1091/mbc.E21-11-0585), which provide more details.
+
