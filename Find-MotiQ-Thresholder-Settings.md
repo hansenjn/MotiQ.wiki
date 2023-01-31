@@ -158,9 +158,10 @@ Note also that for the MotiQ analysis, it is acceptable if the foreground pixels
 2.   If the falsely as foreground detected pixels are representing small islands of very few pixels (e.g., 1-10 pixels, see blue arrows in example segmentation below) whereas the cell size is much larger, the segmentation is still acceptable, since small objects can be selected by the user to be omitted in the particle filtering step inbuilt in MotiQ 2D or 3D Analyzer. This filtering is controlled by the settings “Minimum particle area” (2D) or “Minimum particle volume” (3D) (e.g., ![image](https://user-images.githubusercontent.com/27991883/215863556-24f2b221-8616-42c7-a715-1f1fff0bcf1f.png)). You can set a value at this parameter that is higher than the maximum number of pixels / voxels that you observe for such small particles emerging from falsely as foreground detected pixels and in turn, they will be removed by MotiQ 2D or 3D Analyzer.
 
 <p align="center">
-   <i></i>
+   <i>Segmentation mask (red) before (left) and after (right) removing small particles (blue arrows).<br>Falsely as foreground detected pixels adjacent to the cell (yellow and brown arrow) can be accepted since they may aid in connecting thin processes (yellow arrow).</i>
    <br>
-   <img src="https://user-images.githubusercontent.com/27991883/215862278-2fa3892d-f2cf-46bb-bdd6-b14ea9be4744.PNG" width = 300>
+   <img src="https://user-images.githubusercontent.com/27991883/215862278-2fa3892d-f2cf-46bb-bdd6-b14ea9be4744.PNG" width = 400>
+   <img src="https://user-images.githubusercontent.com/27991883/215875368-0c9d33a5-15e4-4a4c-a3a4-bef4f5a6e171.png" width = 400)
 </p>
 
 #### Example 1
@@ -213,3 +214,37 @@ Note also that for the MotiQ analysis, it is acceptable if the foreground pixels
 ### Note 2 - understanding why down-scaling and adjusting min/max displayed value+8-bit conversion can help with the segmentation
 Please see the supplementary notes and figures in the [original MotiQ publication](https://doi.org/10.1091/mbc.E21-11-0585), which provide more details.
 
+---
+
+### Note 3 - how can I test manually how a threshold determined in a maximum projection performs on a whole 3D image stack?
+When you test threshold algorithms (see above), you may want to also assess how a threshold performs on the image stack. In particular, in crowded regions, it can be hard to assess the performance based on the maximum intensity projection. To visualize a threshold on the stack perform the following:
+1. Note down the threshold values (see blow marks in screenshot below) when testing a threshold algorithm on the maximum intensity projection.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215877042-bfffa5e2-b62e-414d-9223-3d2b69c84da8.png" width = 280>
+</p>
+
+2. Open the image stack corresponding to the maximum intensity projection or if opened click on the respective window showing the whole stack.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215877223-fa562692-7832-49d5-b413-216ba75da744.png" width = 800>
+</p>
+
+3. Click on the Threshold dialog and click set in the dialog:
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215877414-49b6bb3c-7a4a-4129-af41-68bda581a066.png" width = 800>
+</p>
+
+4. Insert the threshold values that you noted down as lower and upper threshold value and press "OK".
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215877634-ac49911e-6e56-4c3c-9d0a-2facf4e978da.png" width = 800>
+</p>
+
+5. Now you can see how the threshold performs on the stack and can even scroll through the stack.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215877820-d5bf127f-df09-41b2-8e17-996e01f71082.png" width = 800>
+   <img src="https://user-images.githubusercontent.com/27991883/215877877-14dcaff9-b3ee-4955-8809-d3b40d1db0da.png" width = 800>
+</p>
