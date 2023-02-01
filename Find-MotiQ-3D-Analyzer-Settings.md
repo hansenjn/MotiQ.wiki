@@ -77,9 +77,45 @@ This guide shows you how to systematically find good MotiQ 3D Analyzer settings 
    <img src="https://user-images.githubusercontent.com/27991883/216014389-6008eae7-f278-4b96-aa48-cae70cb78513.PNG" width = 200>
 </p>
 
-7. If you plan to automatically detect cells in the image (without using MotiQ Cropper), go on at step (TBW). Otherwise go on reading here.
+7. If you plan to automatically detect cells in the image (without using MotiQ Cropper), go on at step 11. Otherwise go on reading here.
 
-8. Estimate how many pixels/voxels the smallest particles belonging to a cell that you cropped out have. Try to find a branch that is small or not connected to the cell soma.
+8. Estimate how many pixels/voxels the smallest particles belonging to a cell that you cropped out have. Try to find a branch that is small or not connected to the cell soma and count how many pixels / voxels it contains. Note down the value and estimate also the pixel / voxel numbers of other branches.
+
+<p align="center">
+   <i>Here we found a very small piece of a branch, it may be connected in other planes, but in this case it is enough to just count one plane since a lower value here than real will be no issue (will be explained in the next step in more detail).</i>
+   <br>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/216063376-b0d65377-b061-4b56-b334-fa6f64aabe20.PNG" width = 260>
+</p>
+
+9. Now compare the values for the particles measured in step 7 (these are the particles you do not aim to include into your analysis) to the values measured in step 8 (these are the particles you aim to include since they belong to the cell). Then find a value that clearly distinguishes the two types of particles and note it down to be used in the MotiQ setting here: ![image](https://user-images.githubusercontent.com/27991883/216064835-6518b6b1-9b0b-4866-8d0b-1a74b0c57f86.png).
+Also note down to disable the following checkbox in MotiQ (for when and how to use this box see Note 1 below): 
+![image](https://user-images.githubusercontent.com/27991883/216065270-12ab1d9e-872e-41f8-a08e-dc5159a49626.png)
+As a calculation example for the screenshots provided above: The particles to be included were maximally 19 px large and the particles to be included were at least 46 px large. Thus, we select a threshold of 40 px since that seems to clearly remove too small particles while keeping small branch pieces.
+
+10. Now proceed to step XXX to test the settings in MotiQ 3D Analyzer.
+
+11. Since you aim to not use MotiQ Cropper but to automatically detect the individual cells, we need to find a size threshold to be used in this filtering step that excludes all small background particles or branches coming from cells mainly localized outside of the stack. First we estimate how big a cell soma is. Focus on a cell soma and estimate its width, height, and depth (number of z slices it spans) in pixels and compute the volume of a box containing the soma (width in px x height in px x depth in px).
+
+<p align="center">
+   <i>To measure width and length of the bounding box you can use the rectangular ROI tool, when you are dragging the ROI around the soma you can see in the status bar of FIJI the width and height in px (here 62 and 56 px).</i>
+   <br>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/216067432-a0db8f95-def3-4a05-9e6f-10a67af6b5fe.png" width = 600>
+   <br>
+   <br>
+   <i>To measure the depth check roughly in how many slices the soma is present by switching between slices with the slider under the image. To display this process here we created a montage of consecutive slices and marked the selected bounding box. Based on what we see here we roughly gauge the z bounding box to be about 7 slices (marked by gray background). In the other slice images the soma is fading out / less / not present.</i>
+   <br>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/216076302-d9519672-1ead-482d-931b-00723a999292.png" width = 800>
+   <br>
+   <br>
+   <i>Now these values allow us to gauge the rough size that the cell <b>at least</b> features: 62 x 56 x 7 = 24 304 px.</i>
+</p>
+
+12. Repeat step 11 for a few more cells and try to focus in particular on the smaller cells. Then conclude what was the minimum volume in px that you calculated based on these tests.
+
+13. Check what volume particles have that are from cells that are not entirely in the stack using the same approach.
 
 To be continued.
 
@@ -93,3 +129,6 @@ To be written
 ## Step D: Find out the settings nested under _Output_
 To be written
 
+## Additional notes
+### Note 1: When to use the option excluding all particles but the largest one?
+To be written soon
