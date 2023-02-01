@@ -43,8 +43,27 @@ This guide shows you how to systematically find good MotiQ 3D Analyzer settings 
 ---
 
 ## Step B: Find out the settings nested under _Particle Filtering_
-To be written
+1. Launch FIJI or ImageJ (if not yet open)
+2. Open an output image from MotiQ Thresholder (file ending "_pBIN.tif" or "_BIN.tif") by drag and drop into the status bar of FIJI / ImageJ (if not yet open).
 
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215985889-84c362bc-83ed-4f85-945a-0b8159644e01.png" width = 500>
+</p>
+
+3. Launch the Auto Threshold dialog via the menu entry Image > Adjust > Auto Threshold.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215997330-bf4a5d5f-72c9-4286-8460-8675a336fb6c.PNG" width = 500>
+</p>
+
+4. Drag both sliders to the very left so that next to the sliders "0"s are displayed. Now you can very well see what the "semi-binarized" image shows as foreground (original intensity values) and background (red).
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215999429-e34e2380-af4c-47e4-83c6-feccc67b7f8d.PNG" width = 500>
+</p>
+
+5. 
+to be written
 ---
 
 ## Step C: Find out the settings nested under _Calculation_
