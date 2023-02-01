@@ -62,8 +62,27 @@ This guide shows you how to systematically find good MotiQ 3D Analyzer settings 
    <img src="https://user-images.githubusercontent.com/27991883/215999429-e34e2380-af4c-47e4-83c6-feccc67b7f8d.PNG" width = 500>
 </p>
 
-5. 
-to be written
+5. No investigate the image by passing through the z planes. Look for particles that do not belong to a cell (low intensity level, not conencted to a cell / remote from the cell, examples indicated with blue arrows below).
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216009872-7d5eb282-68f7-4c44-bf6b-b368fe725ca7.PNG" width = 800>
+</p>
+
+6. Count how many pixels / voxels these small particles feature (also consider that they stretch across multiple planes eventually) and note down the values.
+
+<p align="center">
+   <i>This montage of images shows multiple different slices ("z" 14-19) for a small region of the image to visualize how to calculate particles that stretch across planes. I</i>
+   <br>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/216014389-6008eae7-f278-4b96-aa48-cae70cb78513.PNG" width = 200>
+</p>
+
+7. If you plan to automatically detect cells in the image (without using MotiQ Cropper), go on at step (TBW). Otherwise go on reading here.
+
+8. Estimate how many pixels/voxels the smallest particles belonging to a cell that you cropped out have. Try to find a branch that is small or not connected to the cell soma.
+
+To be continued.
+
 ---
 
 ## Step C: Find out the settings nested under _Calculation_
