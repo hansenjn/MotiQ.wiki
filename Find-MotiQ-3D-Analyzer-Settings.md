@@ -34,7 +34,7 @@ This guide shows you how to systematically find good MotiQ 3D Analyzer settings 
    <img src="https://user-images.githubusercontent.com/27991883/215989344-5806d6be-6271-48fd-bc2c-b460d8f4d46d.png">
 </p>
 
-6. If you answered step 5 with No (some or all values stored as calibration data in the image properties are wrong), note down that in MotiQ 3D Analyzer settings you will later need to make sure that the "Re-calibrate image" checkbox is activated and fill out all fields under the "Calibration" heading with the correct values for your image.
+6. If you answered step 5 with No (some or all values stored as calibration data in the image properties are wrong), note down that in MotiQ 3D Analyzer settings you will later need to make sure that the "Re-calibrate image" checkbox is activated and fill out all fields under the "Calibration" heading with the correct values for your image. The parameter "length calibration" in MotiQ 3D Analyzer refers to the "pixel width" or "pixel height" displayed in the image-properties dialog.
 
 <p align="center">
    <img src="https://user-images.githubusercontent.com/27991883/215989786-d2f62072-49e5-471f-b5bd-f41cae6e97a4.png">
