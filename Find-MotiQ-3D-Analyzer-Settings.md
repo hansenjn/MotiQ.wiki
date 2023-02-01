@@ -1,6 +1,6 @@
-# Step-by-step guide to find optimal MotiQ thresholder settings
+# Step-by-step guide to find good _MotiQ 3D Analyzer_ settings
 <p align="center">
-  <i>This guide was written onJanuary 31, 2023 - it applies for MotiQ 3D Analyzer version v0.2.0 (contained in <a href="https://github.com/hansenjn/MotiQ/releases/tag/v0.2.0">this MotiQ release</a>).</i>
+  <i>This guide was written on January 31, 2023 - it applies for MotiQ 3D Analyzer version v0.2.0 (contained in <a href="https://github.com/hansenjn/MotiQ/releases/tag/v0.2.0">this MotiQ release</a>).</i>
 </p>
 
 This guide shows you how to systematically find good MotiQ 3D Analyzer settings for your data set. Not all settings that you can use in MotiQ 3D Analyzer can be easily tested manually. Thus, for some of those you may need to perform multiple cycles of running MotiQ 3D Analyzer, scrutinizing the results, and eventually further adjusting the settings (see below). We sectioned this guide by the different headings you find in the MotiQ 3D Analyzer settings dialog: [**Calibration**](), [**Particle Filtering**](), [**Calculation**](), and [**Output**]().
