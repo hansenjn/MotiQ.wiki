@@ -110,12 +110,28 @@ As a calculation example for the screenshots provided above: The particles to be
    <img src="https://user-images.githubusercontent.com/27991883/216076302-d9519672-1ead-482d-931b-00723a999292.png" width = 800>
    <br>
    <br>
-   <i>Now these values allow us to gauge the rough size that the cell <b>at least</b> features: 62 x 56 x 7 = 24 304 px.</i>
+   <i>Now these values allow us to gauge the rough size that the cell <b>at least</b> features: 62 x 56 x 7 = 24304 px.</i>
 </p>
 
 12. Repeat step 11 for a few more cells and try to focus in particular on the smaller cells. Then conclude what was the minimum volume in px that you calculated based on these tests.
 
 13. Check what volume particles have that are from cells that are not entirely in the stack using the same approach.
+
+<p align="center">
+   <i>To measure width and length of the bounding box you can use the rectangular ROI tool, when you are dragging the ROI around the soma you can see in the status bar of FIJI the width and height in px (here 35 and 16 px).</i>
+   <br>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/216079679-56c41970-42e2-47dc-a7a2-1f1ad4767743.png" width = 600>
+   <br>
+   <br>
+   <i>We measure a depth of about 10 slices (blue boxes)</i>
+   <br>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/216086537-74245fc2-66bf-42e3-be0f-f737f5d5cd12.png" width = 800>
+   <br>
+   <br>
+   <i>Now these values allow us to gauge the rough size of a cell that is not fully in the stack: <b>At least</b> 35 x 16 x 10 = 5600 px.</i>
+</p>
 
 To be continued.
 
