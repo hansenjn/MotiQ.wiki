@@ -213,7 +213,42 @@ Also note down to disable the following checkbox in the settings dialog of _Moti
 
 31. Run MotiQ 3D Analyzer by clicking "OK" and wait for the processing to be finished.
 
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216275780-ca9f2c51-bb0e-4937-9c25-3756bb108eda.png" width = 350>
+</p>
+
+32. Inspect the generated output folder ending with "_M3D".
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216276201-15c60e20-ed11-478e-a260-034b94cd89b0.png" width = 800>
+</p>
+
+33. Verify whether the different detected particles (distinguishable by particle IDs ("P1", "P2", ...) in the file names) represent cells that you decide to be sufficiently contained within the stack. You may open along side also the original image and try to find the detected particles in the image to see if they represent a cell sufficiently in the stack or not. Here it may also help to also look at a maximum intensity projection of the original image along side the 3D representations (you can generated it from the original image via the menu entry Image > Stacks > Z Project... and selecting "Projection type" "Max Intensity").
+
+<p align="center">
+   <i>In our example here we see that there are still 4 particles detected of cells that are likely also largely outside of the stack. P2 does not contain a cell soma and seems to be just a branch of a cell outside of the stack. This particle obviously needs to be excluded. P3 seems to be a cell that is at the uppermost or lower most slice of the stack - we will investigate it in more detail below. P4 shows a very straight line on the right and on the top where the processes end, it is likely also at the image border - we will investigate it in more detail below. P5 shows straight borders at the right and bottom and may also be at the image borders - we will investigate it in more detail below.</i>
+   <br><img src="https://user-images.githubusercontent.com/27991883/216277158-f287c700-267f-4841-802a-bcf39fd16df0.PNG" width = 800>
+   <br><br><i>P3's soma is half out of the stack at the upper slice, meaning that we are missing at least half if not more of that cell, so this one should definitely be also excluded.</i>
+   <br><img src="https://user-images.githubusercontent.com/27991883/216279212-ce91b16f-821a-48c1-b56c-61100457128b.png" width = 800>
+   <br><br><i>We find particle P4 to be at the top right corner of the image. Since it is soma is in the center of the stack it is a border line decision whether to keep it or not. Depending on how many cells you can extract that are fully in the stack and how many of such cases you have you may also decide to keep those cells where just a small part of the cell is missing since it may still be accurate enough if you include such cells equally in all your data set. The more accurate approach however will be to exclude it.</i>
+   <br><img src="https://user-images.githubusercontent.com/27991883/216278441-d06f64ba-f4a2-4b3f-ad87-57b73390c46b.png" width = 780>
+   <br><br><i>P5's soma is half out of the stack at the lower image border, meaning that we are missing at least half if not more of that cell, so this one should definitely be also excluded.</i>
+   <br><img src="https://user-images.githubusercontent.com/27991883/216280257-acd0b0d2-384b-49ad-8be6-4199afb9c5b5.png" width = 800>
+</p>
+
+34. If you are not seeing any particles that are falsely detected move on to step XXX. Otherwise continue here.
+
+35. Look up what sizes the particles you aim to exclude have. Note down there particle IDs and inspect the generated M3D text file. Open it, copy all content (press `Ctrl` `A` on Windows/Linux or `Cmd` `A` on a Mac, and next `Ctrl` `A` on Windows/Linux or `Cmd` `A` on a Mac, and paste it into a table document (Excel, Libre Office Calculator, Google Sheets, ...) (In such a document, click in the top left corner and press `Ctrl` `V` on Windows/Linux or `Cmd` `V` on a Mac).
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216281522-6aba4441-8bac-447e-aa1d-1af158c41df2.png" width = 800>
+</p>
+
+35. 
+
+
 To be continued...
+
 ---
 
 ## Step C: Find out the settings nested under _Calculation_
