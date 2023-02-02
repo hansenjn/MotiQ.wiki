@@ -386,7 +386,7 @@ to avoid overwriting of the previously generated test output and to be able to c
 
 <p align="center">
    <i>Left: Example output folder name when not including analysis date and time in the file name. Right: Example output folder name when including analysis date and time in the file name.</i><br>
-   <img src="https://user-images.githubusercontent.com/27991883/216309840-6503d03c-8e8c-4f14-9182-03a7c64b0831.png" width = 800>
+   <img src="https://user-images.githubusercontent.com/27991883/216309840-6503d03c-8e8c-4f14-9182-03a7c64b0831.png" width = 200>
 </p>
 
 ## Additional notes
