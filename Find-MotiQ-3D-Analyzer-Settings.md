@@ -363,7 +363,7 @@ to avoid overwriting of the previously generated test output and to be able to c
    <img src="https://user-images.githubusercontent.com/27991883/216304238-d92abaab-094e-4dde-b9e6-72f5c951494d.png" width = 800>
 </p>
 
-15. In case you see that many noise pixels at the cell edge are detected as processes which in fact are not processes you may try to obtain a coarser process tree by increasing the parameter 
+16. In case you see that many noise pixels at the cell edge are detected as processes which in fact are not processes you may try to obtain a coarser process tree by increasing the parameter 
 ![image](https://user-images.githubusercontent.com/27991883/216303307-ebc37533-8a34-46ee-a3dc-8759e1bf894d.png) and repeating steps 6-14. If you repeat the analysis you may check 
 ![image](https://user-images.githubusercontent.com/27991883/216303576-3965364a-683b-432d-9bca-033350c312b9.png)
 to avoid overwriting of the previously generated test output and to be able to compare the lowered blur to the higher blur.
@@ -373,9 +373,9 @@ to avoid overwriting of the previously generated test output and to be able to c
    <img src="https://user-images.githubusercontent.com/27991883/216306734-75e769ed-d685-4241-ba90-3a154dfe5ab3.png" width = 800>
 </p>
 
-![image]()
+17. Concluding notes on adjusting the Gaussian Blur: Here again it can be hard to find a perfect Gaussian Blur value that includes all processes and does not include noise. Another problem that is not described in points 15 and 16 is that it can also happen that at a too strong Gaussian Blur you may fuse neighbored processes into on process. All in all, you may decide on one value that seems to be overall "okayish" and just use the same value for all cells in the same data set. However, it may be advised to pick rather a higher than a lower value since the addition of many noisy additional branches falsifies your results stronger than if you miss once in a while a small process. In this consideration it may also be important to think about what your study question is: Does the overall process tree and larger branches are more relevant to you than smaller branches? Or do you really need to detect even the tiniest branches? Lastly, you may of course also add a blur in Z direction (![image](https://user-images.githubusercontent.com/27991883/216308686-33b3c697-a8e6-44ab-b28b-e4a88e42e44f.png)) and try how it changes the skeleton detection - note, however, that in light microscopy the resolution in z direction is anyways worse than in x,y, direction and thus all your images anyways have a natural z blur compared to x,y. Thus, it usually does not make sense to also introduce a z blur.
 
-
+18. Based on the trying-and-testing in the previous steps, select the best Gaussian Blur setting and note it done to be used in your analysis.
 
 ---
 
