@@ -115,7 +115,7 @@ Also note down to disable the following checkbox in MotiQ (for when and how to u
 16. Go into the output folder that was generated (ending _M3D). In case you are missing files ending with -3D (to read about the reason see [this wiki post](https://github.com/hansenjn/MotiQ/wiki/3D-visualizations-missing)), skip step 17 and validate the results only as described in step 18.
 
 <p align="center">
-   <img src="https://user-images.githubusercontent.com/27991883/216262279-304c5e41-46ad-4bef-86b8-f554d72b1d51.png" width = 800>
+   <img src="https://user-images.githubusercontent.com/27991883/216270305-872280d2-7d64-46d2-abe6-86a8a394b4c4.png" width = 800>
 </p>
 
 17. Open the file "M3D_RP...-3D.tif" (the number behind RP in the filename indicates the size threshold that you applied and may look different for you) and check whether you see any particles that may not belong to the cell (blue arrows in screenshot).
@@ -137,7 +137,15 @@ Also note down to disable the following checkbox in MotiQ (for when and how to u
 
 19. If you did not discover any particle that was falsely detected as belonging to the cell move on at step 20. If you discovered particles that should also be excluded but are still detect, gauge there size in voxel, redetermine the size threshold (as described in step 9) also based on the sizes of these particles, and note down the new value to be used at ![image](https://user-images.githubusercontent.com/27991883/216064835-6518b6b1-9b0b-4866-8d0b-1a74b0c57f86.png). Go back to step 10 and retry with this new setting.
 
+<p align="center">
+   <i>For the example image we measure two particles of 85 and 88 px that should also be excluded by MotiQ 3D Analyzer. Thus, we may raise the threshold to 90 px and retry.</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/216272702-b19a4611-bbcf-4046-a5aa-ef27582a7f32.png" width = 600>
+</p>
+
 20. Now pass through the planes of the opened images (the RP...tif output file and the original cropped image) and check whether you miss out particles that should be included but were excluded by MotiQ 3D Analyzer. If you do not find such a particle move on to step 21. If you find such particles, gauge their size in px, redetermine the size threshold (as described in step 9) also based on the sizes of these particles (so adjust it too a lower value that will include these particles), and note down the new value to be used at ![image](https://user-images.githubusercontent.com/27991883/216064835-6518b6b1-9b0b-4866-8d0b-1a74b0c57f86.png). Go back to step 10 and retry with this new setting.
+
+**IMPORTANT NOTE for steps 19 and 20:** It may be the case that you cannot find a size threshold that allows you to keep all branches of the cell while removing all non-cell particles. In that case you have three options: A) You need to repeat from cropping and crop out more precisely. B) You may just accept that once in a while you have a falsely-as-cell detected particle. For the large cells the small errors,  which should be relatively random in your data sets, may not make an impact but just introduce a little bit more, acceptable noise in your measurement results (especially if you analyze large numbers of cells. C) Manually post-modify the images where you accidentally included one particle too much (BLOGPOST ON HOW TO DO THAT SOON TO BE WRITTEN).
 
 21. Congratulations you found good settings for _Particle Filtering_ and you can move on at [**Step C - Calculation**](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-3D-Analyzer-Settings#step-c-find-out-the-settings-nested-under-calculation) in this step by step guide.
 
@@ -197,14 +205,15 @@ Also note down to disable the following checkbox in the settings dialog of _Moti
 
 29. Launch MotiQ 3D Analyzer via Plugins > MotiQ > MotiQ 3D Analyzer...
 
-30. In the settings dialog, select at "Process" "all open images", enter the settings for particle filtering that you gauged. All other settings are not relevant for our test and can be left at default parameters.
+30. In the settings dialog, select at "Process" "all open images", enter the settings for particle filtering that you gauged, and select at "Calculate results for" the option "every particle separately...". All other settings are not relevant for our test and can be left at default parameters.
 
 <p align="center">
-   <img src="https://user-images.githubusercontent.com/27991883/216259463-ced38bf8-6412-4447-b692-a3628714000e.png" width = 500>
+   <img src="https://user-images.githubusercontent.com/27991883/216274074-e101ffab-8cb6-4c62-ae6f-888cff6a455e.png" width = 500>
 </p>
 
 31. Run MotiQ 3D Analyzer by clicking "OK" and wait for the processing to be finished.
 
+To be continued...
 ---
 
 ## Step C: Find out the settings nested under _Calculation_
