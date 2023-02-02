@@ -3,7 +3,7 @@
   <i>This guide was written on January 31, 2023 - it applies for MotiQ 3D Analyzer version v0.2.0 (contained in <a href="https://github.com/hansenjn/MotiQ/releases/tag/v0.2.0">this MotiQ release</a>).</i>
 </p>
 
-This guide shows you how to systematically find good MotiQ 3D Analyzer settings for your data set. Not all settings that you can use in MotiQ 3D Analyzer can be easily tested manually. Thus, for some of those you may need to perform multiple cycles of running MotiQ 3D Analyzer, scrutinizing the results, and eventually further adjusting the settings (see below). We sectioned this guide by the different headings you find in the MotiQ 3D Analyzer settings dialog: [**Calibration**](), [**Particle Filtering**](), [**Calculation**](), and [**Output**]().
+This guide shows you how to systematically find good MotiQ 3D Analyzer settings for your data set. Not all settings that you can use in MotiQ 3D Analyzer can be easily tested manually. Thus, for some of those you may need to perform multiple cycles of running MotiQ 3D Analyzer, scrutinizing the results, and eventually further adjusting the settings (see below). We sectioned this guide by the different headings you find in the MotiQ 3D Analyzer settings dialog: [**Calibration**](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-3D-Analyzer-Settings#step-a-find-out-the-settings-nested-under-calibration), [**Particle Filtering**](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-3D-Analyzer-Settings#step-b-find-out-the-settings-nested-under-particle-filtering), [**Calculation**](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-3D-Analyzer-Settings#step-c-find-out-the-settings-nested-under-calculation), and [**Output**](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-3D-Analyzer-Settings#step-d-find-out-the-settings-nested-under-output).
 
 <p align="center">
    <img src="https://user-images.githubusercontent.com/27991883/215990942-14dfad1f-5de4-42ee-981c-a044db5fbed4.PNG" width = 500>
@@ -135,15 +135,15 @@ Also note down to disable the following checkbox in MotiQ (for when and how to u
    <img src="https://user-images.githubusercontent.com/27991883/216268153-c8459ba3-d283-4bb3-8bc9-b068d70bd899.png" width = 600>
 </p>
 
-19. 
+19. If you did not discover any particle that was falsely detected as belonging to the cell move on at step 20. If you discovered particles that should also be excluded but are still detect, gauge there size in voxel, redetermine the size threshold (as described in step 9) also based on the sizes of these particles, and note down the new value to be used at ![image](https://user-images.githubusercontent.com/27991883/216064835-6518b6b1-9b0b-4866-8d0b-1a74b0c57f86.png). Go back to step 10 and retry with this new setting.
 
----
+20. Now pass through the planes of the opened images (the RP...tif output file and the original cropped image) and check whether you miss out particles that should be included but were excluded by MotiQ 3D Analyzer. If you do not find such a particle move on to step 21. If you find such particles, gauge their size in px, redetermine the size threshold (as described in step 9) also based on the sizes of these particles (so adjust it too a lower value that will include these particles), and note down the new value to be used at ![image](https://user-images.githubusercontent.com/27991883/216064835-6518b6b1-9b0b-4866-8d0b-1a74b0c57f86.png). Go back to step 10 and retry with this new setting.
 
-
+21. Congratulations you found good settings for _Particle Filtering_ and you can move on at [**Step C - Calculation**](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-3D-Analyzer-Settings#step-c-find-out-the-settings-nested-under-calculation) in this step by step guide.
 
 ### Step B.2 Find _Particle Filtering_ settings for images that were not cropped
 
-11. Since you aim to not use MotiQ Cropper but to automatically detect the individual cells, we need to find a size threshold to be used in this filtering step that excludes all small background particles or branches coming from cells mainly localized outside of the stack. First we estimate how big a cell soma is. Focus on a cell soma and estimate its width, height, and depth (number of z slices it spans) in pixels and compute the volume of a box containing the soma (width in px x height in px x depth in px).
+22. Since you aim to not use MotiQ Cropper but to automatically detect the individual cells, we need to find a size threshold to be used in this filtering step that excludes all small background particles or branches coming from cells mainly localized outside of the stack. First we estimate how big a cell soma is. Focus on a cell soma and estimate its width, height, and depth (number of z slices it spans) in pixels and compute the volume of a box containing the soma (width in px x height in px x depth in px).
 
 <p align="center">
    <i>To measure width and length of the bounding box you can use the rectangular ROI tool, when you are dragging the ROI around the soma you can see in the status bar of FIJI the width and height in px (here 62 and 56 px).</i>
@@ -161,9 +161,9 @@ Also note down to disable the following checkbox in MotiQ (for when and how to u
    <i>Now these values allow us to gauge the rough size that the cell <b>at least</b> features: 62 x 56 x 7 = 24304 px.</i>
 </p>
 
-12. Repeat step 11 for a few more cells and try to focus in particular on the smaller cells. Then conclude what was the minimum volume in px that you calculated based on these tests.
+23. Repeat step 11 for a few more cells and try to focus in particular on the smaller cells. Then conclude what was the minimum volume in px that you calculated based on these tests.
 
-13. Check what volume particles have that are from cells that are not entirely in the stack using the same approach.
+24. Check what volume particles have that are from cells that are not entirely in the stack using the same approach.
 
 <p align="center">
    <i>To measure width and length of the bounding box you can use the rectangular ROI tool, when you are dragging the ROI around the soma you can see in the status bar of FIJI the width and height in px (here 35 and 16 px).</i>
@@ -181,7 +181,7 @@ Also note down to disable the following checkbox in MotiQ (for when and how to u
    <i>Now these values allow us to gauge the rough size of a cell that is not fully in the stack: <b>At least</b> 35 x 16 x 10 = 5600 px.</i>
 </p>
 
-14. Now compare the values for the particles measured in step 12 (these are the particles you aim to include since they belong to complete cells) to the particles measured in step 13 (these are the particles you do not aim to include into your analysis) and decide on a "size threshold" for particles to be excluded and particles to be included. Note this threshold value down to be used in the _MotiQ 3D Analyzer_ setting here: ![image](https://user-images.githubusercontent.com/27991883/216064835-6518b6b1-9b0b-4866-8d0b-1a74b0c57f86.png).
+25. Now compare the values for the particles measured in step 12 (these are the particles you aim to include since they belong to complete cells) to the particles measured in step 13 (these are the particles you do not aim to include into your analysis) and decide on a "size threshold" for particles to be excluded and particles to be included. Note this threshold value down to be used in the _MotiQ 3D Analyzer_ setting here: ![image](https://user-images.githubusercontent.com/27991883/216064835-6518b6b1-9b0b-4866-8d0b-1a74b0c57f86.png).
 Also note down to disable the following checkbox in the settings dialog of _MotiQ 3D Analyzer_ (for when and how to use this box see [Note 1](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-3D-Analyzer-Settings#note-1-when-to-use-the-option-excluding-all-particles-but-the-largest-one) below): 
 ![image](https://user-images.githubusercontent.com/27991883/216065270-12ab1d9e-872e-41f8-a08e-dc5159a49626.png)
 
@@ -189,21 +189,21 @@ Also note down to disable the following checkbox in the settings dialog of _Moti
    <i>In the example above we gauged a voxel number of about 24000 px for cells completely in the stack and of about 5600 px for cells incompletely in the stack. Based on these values we would select a size threshold somewhere in the model, e.g., 15000 px, to filter the particles in the image and exclude incomplete cells. Ideally we would have performed a few more measurements to better decide on the threshold.</i>
 </p>
 
-15. Now that we have gauged the particle analyzer settings to start with, we will verify how well they perform in MotiQ 3D Analyzer.
+26. Now that we have gauged the particle analyzer settings to start with, we will verify how well they perform in MotiQ 3D Analyzer.
 
-16. Launch FIJI (if already open, close it and relaunch it again). 
+27. Launch FIJI (if already open, close it and relaunch it again). 
 
-17. Open one, or ideally, multiple example output images from MotiQ thresholder in your data set, by drag and drop into the FIJI / ImageJ status bar.
+28. Open one, or ideally, multiple example output images from MotiQ thresholder in your data set, by drag and drop into the FIJI / ImageJ status bar.
 
-18. Launch MotiQ 3D Analyzer via Plugins > MotiQ > MotiQ 3D Analyzer...
+29. Launch MotiQ 3D Analyzer via Plugins > MotiQ > MotiQ 3D Analyzer...
 
-19. In the settings dialog, select at "Process" "all open images", enter the settings for particle filtering that you gauged. All other settings are not relevant for our test and can be left at default parameters.
+30. In the settings dialog, select at "Process" "all open images", enter the settings for particle filtering that you gauged. All other settings are not relevant for our test and can be left at default parameters.
 
 <p align="center">
-   <img src="https://user-images.githubusercontent.com/27991883/216259463-ced38bf8-6412-4447-b692-a3628714000e.png" width = 800>
+   <img src="https://user-images.githubusercontent.com/27991883/216259463-ced38bf8-6412-4447-b692-a3628714000e.png" width = 500>
 </p>
 
-20. Run MotiQ 3D Analyzer by clicking "OK" and wait for the processing to be finished.
+31. Run MotiQ 3D Analyzer by clicking "OK" and wait for the processing to be finished.
 
 ---
 
