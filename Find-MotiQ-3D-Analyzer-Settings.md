@@ -102,6 +102,10 @@ Also note down to disable the following checkbox in MotiQ (for when and how to u
 
 12. Open one, or ideally, multiple example output images from MotiQ thresholder in your data set, by drag and drop into the FIJI / ImageJ status bar.
 
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215985889-84c362bc-83ed-4f85-945a-0b8159644e01.png" width = 500>
+</p>
+
 13. Launch MotiQ 3D Analyzer via Plugins > MotiQ > MotiQ 3D Analyzer...
 
 14. In the settings dialog, select at "Process" "all open images", enter the settings for particle filtering that you gauged. All other settings are not relevant for our test and can be left at default parameters.
@@ -203,6 +207,10 @@ Also note down to disable the following checkbox in the settings dialog of _Moti
 
 28. Open one, or ideally, multiple example output images from MotiQ thresholder in your data set, by drag and drop into the FIJI / ImageJ status bar.
 
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215985889-84c362bc-83ed-4f85-945a-0b8159644e01.png" width = 500>
+</p>
+
 29. Launch MotiQ 3D Analyzer via Plugins > MotiQ > MotiQ 3D Analyzer...
 
 30. In the settings dialog, select at "Process" "all open images", enter the settings for particle filtering that you gauged, and select at "Calculate results for" the option "every particle separately...". All other settings are not relevant for our test and can be left at default parameters.
@@ -286,7 +294,87 @@ Also note down to disable the following checkbox in the settings dialog of _Moti
    <i>Example 1: In my data-set, I always recorded 6 frames at baseline conditions and then wash in substance X and continue recording for 20 more frames. In this case I would pick a value for "#time-steps grouped for long-term analysis" of 6.<br>Example 2: In my data-set, I just acquire 11 frames to estimate the motility. There is no changes to be expected during the time of analysis. In this case I would pick a value for "#time-steps grouped for long-term analysis" of 11, which covers the entire time series.<br>Example 3: In my data-set, I acquire 120 frames with a frame-interval of 1 min, so this is a long-term recording. In this case I would pick a value for "#time-steps grouped for long-term analysis" of 10 or 20, since when using higher values or a value covering the whole time-span I might not see any directional movement or scanning activity in the results since the cell might have returned to its original position even though it would be actually quite active.</i>
 </p>
 
-3. 
+3. If you have cropped out individual cells with _MotiQ Cropper_ note down to select the setting: 
+![image](https://user-images.githubusercontent.com/27991883/216296334-ca3034b8-6af5-447f-badd-470930a7f5ea.png)
+
+4. If you have not cropped out individual cells but want _MotiQ 3D Analyzer_ to detect individual cells, note down to select 
+![image](https://user-images.githubusercontent.com/27991883/216296275-15800152-a052-42b3-8078-721237e11bed.png)
+
+5. Now we will try to find optimal settings for the skeletonization of the cells, which allows _MotiQ 3D Analyzer_ to characterize the process tree:
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216296504-318fef21-fb02-4fdc-8c8c-783cada6e3d9.png" width = 600>
+</p>
+
+6. Launch FIJI / ImageJ (if it is already open, close it and relaunch it).
+
+7. Open one or ideally multiple example images by drag and drop into the status bar of FIJI / ImageJ.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/215985889-84c362bc-83ed-4f85-945a-0b8159644e01.png" width = 500>
+</p>
+
+8. Launch MotiQ 3D Analyzer via Plugins > MotiQ > MotiQ 3D Analyzer...
+
+9. In the settings dialog, select at "Process" "all open images", enter all settings you determined in Steps A and B above, leave the rest at default parameters, and press OK. Wait for the analysis to finish.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216275780-ca9f2c51-bb0e-4937-9c25-3756bb108eda.png" width = 350>
+</p>
+
+10. Inspect the generated output folder ending with "_M3D". 
+
+11. For a coarse check, open the 3D files for the detected particle(s) ("...RP...-3D.tif") and skeelton(s) ("...Skl-3D.tif"). In case you are missing files ending with "-3D" (to read about the reason see [this wiki post](https://github.com/hansenjn/MotiQ/wiki/3D-visualizations-missing)), in the following just use the non-3D files (e.g., "M3D...Skl.tif", "M3D..._RP....tif") for validation of the detected skeleton. You may project these into a maximum intensity projection for better seeing the process tree that was detected (you can generated it via the menu entry Image > Stacks > Z Project... and selecting "Projection type" "Max Intensity").
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216298222-333930cd-523d-4ef4-89a1-1db4269eb812.png" width = 800>
+</p>
+
+12. Check whether the detected process tree matches your observation of processes.
+
+<p align="center">
+   <i>We see that the processes follow the overall process tree. There is this one tiny kink that is not reflected in the process tree (see blue arrow), but this may also be just a falsely added background pixel.</i><br>
+   <img src="https://user-images.githubusercontent.com/27991883/216301136-11ce163e-f8da-4fb3-877f-ea8e0dd3678b.png" width = 800>
+</p>
+
+13. To check the detection of the process tree in more fine detail, open the "M3D...Skl.tif" "M3D..._RP....tif" files, click on the menu entry Image > Color > Merge Channels... and select the files as in the screenshot.
+
+<p align="center">
+   <i>We see that the processes follow the overall process tree. There is this one tiny kink that is not reflected in the process tree (see blue arrow), but this may also be just a falsely added background pixel.</i><br>
+   <img src="https://user-images.githubusercontent.com/27991883/216301964-7112369f-f1be-48f2-af3d-2ae1a2c68be7.png" width = 800>
+</p>
+
+14. Scroll through the stack in the merged image and check whether all processes are picked up with the skeleton, eventually also look at a maximum intensity projection of the merged image (you can generated it from via the menu entry Image > Stacks > Z Project... and selecting "Projection type" "Max Intensity")
+
+<p align="center">
+   <i>We see that the processes follow the overall process tree.</i><br>
+   <img src="https://user-images.githubusercontent.com/27991883/216302414-0bf0fa82-0eb3-4564-a852-3de37664ccad.png" width = 800>
+   <br><br><i>However we also see that few very fine short processes are missed out.</i>
+   <br><img src="https://user-images.githubusercontent.com/27991883/216302955-c312091a-0f02-452b-9426-589106018961.png" width = 800>
+</p>
+
+15. In case you see that fine processes are missed out you may try to obtain a finer process tree by reducing the parameter 
+![image](https://user-images.githubusercontent.com/27991883/216303307-ebc37533-8a34-46ee-a3dc-8759e1bf894d.png) and repeating steps 6-14. If you repeat the analysis you may check 
+![image](https://user-images.githubusercontent.com/27991883/216303576-3965364a-683b-432d-9bca-033350c312b9.png)
+to avoid overwriting of the previously generated test output and to be able to compare the lowered blur to the higher blur.
+
+<p align="center">
+   <i>We repeated the workflow and tested a Gaussian Blur of 0.5 and found that it better detects these small processes. Left: Gaussian Blur of 1.0. Right: Gaussian Blur of 0.5.</i><br>
+   <img src="https://user-images.githubusercontent.com/27991883/216304238-d92abaab-094e-4dde-b9e6-72f5c951494d.png" width = 800>
+</p>
+
+15. In case you see that many noise pixels at the cell edge are detected as processes which in fact are not processes you may try to obtain a coarser process tree by increasing the parameter 
+![image](https://user-images.githubusercontent.com/27991883/216303307-ebc37533-8a34-46ee-a3dc-8759e1bf894d.png) and repeating steps 6-14. If you repeat the analysis you may check 
+![image](https://user-images.githubusercontent.com/27991883/216303576-3965364a-683b-432d-9bca-033350c312b9.png)
+to avoid overwriting of the previously generated test output and to be able to compare the lowered blur to the higher blur.
+
+<p align="center">
+   <i>Here you can see that a noisy addition of background and a small Gaussian Blur of 0.0 led to a detection of a branch even though there was no actual branch (It could be that there was a branch that is super small and below the resolution limit but that's rather unlikely).</i><br>
+   <img src="https://user-images.githubusercontent.com/27991883/216306734-75e769ed-d685-4241-ba90-3a154dfe5ab3.png" width = 800>
+</p>
+
+![image]()
+
 
 
 ---
