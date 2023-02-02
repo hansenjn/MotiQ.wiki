@@ -135,7 +135,7 @@ Also note down to disable the following checkbox in MotiQ (for when and how to u
    <img src="https://user-images.githubusercontent.com/27991883/216268153-c8459ba3-d283-4bb3-8bc9-b068d70bd899.png" width = 600>
 </p>
 
-19. If you did not discover any particle that was falsely detected as belonging to the cell move on at step 20. If you discovered particles that should also be excluded but are still detect, gauge there size in voxel, redetermine the size threshold (as described in step 9) also based on the sizes of these particles, and note down the new value to be used at ![image](https://user-images.githubusercontent.com/27991883/216064835-6518b6b1-9b0b-4866-8d0b-1a74b0c57f86.png). Go back to step 10 and retry with this new setting.
+19. If you did not discover any particle that was falsely detected as belonging to the cell move on at step 20. If you discovered particles that should also be excluded but are still detect, gauge there size in voxel, redetermine the size threshold (as described in step 9) also based on the sizes of these particles, and note down the new value to be used at ![image](https://user-images.githubusercontent.com/27991883/216064835-6518b6b1-9b0b-4866-8d0b-1a74b0c57f86.png). Go back to step 10 and retry with this new setting. Please also note the advice give after step 20 on the challenges in defining this value.
 
 <p align="center">
    <i>For the example image we measure two particles of 85 and 88 px that should also be excluded by MotiQ 3D Analyzer. Thus, we may raise the threshold to 90 px and retry.</i>
@@ -217,7 +217,7 @@ Also note down to disable the following checkbox in the settings dialog of _Moti
    <img src="https://user-images.githubusercontent.com/27991883/216275780-ca9f2c51-bb0e-4937-9c25-3756bb108eda.png" width = 350>
 </p>
 
-32. Inspect the generated output folder ending with "_M3D".
+32. Inspect the generated output folder ending with "_M3D". In case you are missing files ending with -3D (to read about the reason see [this wiki post](https://github.com/hansenjn/MotiQ/wiki/3D-visualizations-missing)), in the following just use the non-3D files (e.g., "M3D_RP...tif") for validation of what particles were detected. You may just open these in FIJI and apply steps 3 and 4 to visualize what is background and what is detected particle in these images.
 
 <p align="center">
    <img src="https://user-images.githubusercontent.com/27991883/216276201-15c60e20-ed11-478e-a260-034b94cd89b0.png" width = 800>
@@ -236,7 +236,7 @@ Also note down to disable the following checkbox in the settings dialog of _Moti
    <br><img src="https://user-images.githubusercontent.com/27991883/216280257-acd0b0d2-384b-49ad-8be6-4199afb9c5b5.png" width = 800>
 </p>
 
-34. If you are not seeing any particles that are falsely detected move on to step XXX. Otherwise continue here.
+34. If you are not seeing any particles that are falsely detected move on to step 38. Otherwise continue here.
 
 35. Look up what sizes the particles you aim to exclude have. Note down there particle IDs and inspect the generated M3D text file. Open it, copy all content (press `Ctrl` `A` on Windows/Linux or `Cmd` `A` on a Mac, and next `Ctrl` `A` on Windows/Linux or `Cmd` `A` on a Mac, and paste it into a table document (Excel, Libre Office Calculator, Google Sheets, ...) (In such a document, click in the top left corner and press `Ctrl` `V` on Windows/Linux or `Cmd` `V` on a Mac).
 
@@ -244,10 +244,35 @@ Also note down to disable the following checkbox in the settings dialog of _Moti
    <img src="https://user-images.githubusercontent.com/27991883/216281522-6aba4441-8bac-447e-aa1d-1af158c41df2.png" width = 800>
 </p>
 
-35. 
+35. Scrolling down we find results for the individual particles and the column that describes their volume in the calibration unit. Note down the values.
 
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216282977-3cd291da-5cfa-48ab-8fc2-1932c7a2e8b8.png" width = 800>
+</p>
 
-To be continued...
+36. Based on these values and knowing our image calibration, we can compute the volumes in voxel. To find out the image calibration you can look further up in the output file and note down the values.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216283336-c070d3ad-ef86-4792-b377-f4a7b5dcdfda.png" width = 500>
+</p>
+
+37. Now we calculated the voxel number for each particle and see how large particles are we want to include and how large particles are we want to definitely exclude. Based on this information we can recalculate the size threshold to be applied in MotiQ 3D Analyzer, go back to step 25, determine a new size threshold based on the new information and repeat the test from there. Please also note the explanations after step 40 on challenges in defining this value.
+
+<p align="center">
+   <i>In the example we see that all particles to be excluded are at about 15000 to 60000 px. The succesfully reconstructed cell features about 180000 px. Thus a new, better exclusion threshold may be e.g. 100000 or even higher.</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/216285091-20c482a2-e051-472d-990d-5eda3f97d72b.PNG" width = 240>
+</p>
+
+38. Scroll through the original image and verify that there is not a cell in it that you did not detect. If there is a cell that MotiQ 3D Analyzer did not detect but that needs to be included in your results, you will need to lower the size threshold that you applied. Try to gauge its size in px similar to what was applied above and move back to step 25 to recalculate the size threshold and retry the test analysis.
+
+39. Scroll through the original image and the reconstructions by MotiQ 3D Analyzer (the 3D images) and verify that you do not observe any particles that represent two cells. If you do so, you may approach this problem in three different ways: A) Optimize the MotiQ Thresholder settings to be less "inclusive" for background pixels - it might be that the two cells are just connected through a small bridge of actually background pixels that emerges because the threshold is too inclusive for background pixels. Then repeat the tests with MotiQ 3D Analyzer. B) Switch to the semi automated workflow, crop out individual cells and analyze those. C) If this event just occurs very rarely you may just ignore these small errors in your data. If you reach high numbers of analyzed cells per conditions these small inaccuracies may be negligible and just increase a little bit the measurement noise but not impact your conclusions. D) You may manually exclude those fused particles by the particle ID later in the results. 
+
+40. A last sanity check to generally be done with this analysis workflow where you do not use the manual cropping of individual cells is that you completely detect the cells. Similar to inspecting the data in steps 33 and 38, scroll again through the stack and scrutinize whether the particles you obtained really represent whole cells. Check whether the reconstructions are not missing branches and whether there are no cells split into multiple particles. In case you observe split or incompletely detected cells the following three options may help you to fix the problem: A) Optimize the MotiQ Thresholder settings to be more "inclusive" for background pixels - you may get more noise in the images but may better connect processes. Then repeat the tests with MotiQ 3D Analyzer. B) Switch to the semi automated workflow, crop out individual cells and analyze those. C) If you just miss a tiny arm in only a small number of cells in your data set you may consider to accept these inaccuracies and instead of investing more time on optimizing it rather invest more time in analyzing even more cells. If you reach high numbers of analyzed cells per conditions these small inaccuracies may be negligible and just increase a little bit the measurement noise but not impact your conclusions.
+
+**IMPORTANT NOTE for steps 35 to 40:** It may be the case that you cannot find a size threshold that allows you to get all cells you aim to detect while removing all partly cut off cells or branch-only particles. If you have small and large cells in your data set you may need to pick a lower size threshold value used at ![image](https://user-images.githubusercontent.com/27991883/216064835-6518b6b1-9b0b-4866-8d0b-1a74b0c57f86.png) that results including a lot of particles of cells that are not completely in the stack. In this case you can however manually inspect the results and note down which particles to exclude for further analysis / or which to keep for further analysis and manually remove the particles by their particle id later from the results.
+
+41. Congratulations! You found good settings for _Particle Filtering_ in MotiQ 3D Analyzer and may proceed with finding out the settings for _Calculation_.
 
 ---
 
