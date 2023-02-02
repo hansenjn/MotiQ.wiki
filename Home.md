@@ -6,8 +6,8 @@ _Please note that the MotiQ wiki is a lively platform and more content and funct
 - [Installing FIJI/ImageJ and MotiQ on your computer](https://github.com/hansenjn/MotiQ/wiki/Installation)
 
 ## Optimizing settings
-- [Step-by-step guide to find good MotiQ thresholder settings](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-Thresholder-Settings)
-- [Step-by-step guide to find good MotiQ 3D Analyzer settings](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-3D-Analyzer-Settings)
+- [Step-by-step guide to find good _MotiQ Thresholder_ settings](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-Thresholder-Settings)
+- [Step-by-step guide to find good _MotiQ 3D Analyzer_ settings](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-3D-Analyzer-Settings)
 
 ## Troubleshooting and problems
-- MotiQ 3D reports `No 3D visualization generated`. What to do now? Answers and explanations provided [here](https://github.com/hansenjn/MotiQ/wiki/3D-visualizations-missing).
+- _MotiQ 3D Analyzer_ reports `No 3D visualization generated`.... What to do now? Answers and explanations provided [here](https://github.com/hansenjn/MotiQ/wiki/3D-visualizations-missing).
