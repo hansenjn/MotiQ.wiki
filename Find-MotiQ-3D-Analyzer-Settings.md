@@ -62,13 +62,17 @@ This guide shows you how to systematically find good MotiQ 3D Analyzer settings 
    <img src="https://user-images.githubusercontent.com/27991883/215999429-e34e2380-af4c-47e4-83c6-feccc67b7f8d.PNG" width = 500>
 </p>
 
-5. No investigate the image by passing through the z planes. Look for particles that do not belong to a cell (low intensity level, not conencted to a cell / remote from the cell, examples indicated with blue arrows below).
+5. If you plan to automatically detect cells in the image (without using MotiQ Cropper), go on at step 11. Otherwise go on reading here.
+
+### Step B.1 Find _Particle Filtering_ settings for images that were cropped with _MotiQ Cropper_
+
+6. No investigate the image by passing through the z planes. Look for particles that do not belong to a cell (low intensity level, not conencted to a cell / remote from the cell, examples indicated with blue arrows below).
 
 <p align="center">
    <img src="https://user-images.githubusercontent.com/27991883/216009872-7d5eb282-68f7-4c44-bf6b-b368fe725ca7.PNG" width = 800>
 </p>
 
-6. Count how many pixels / voxels these small particles feature (also consider that they stretch across multiple planes eventually) and note down the values.
+7. Count how many pixels / voxels these small particles feature (also consider that they stretch across multiple planes eventually) and note down the values.
 
 <p align="center">
    <i>This montage of images shows multiple different slices ("z" 14-19) for a small region of the image to visualize how to calculate particles that stretch across planes. I</i>
@@ -76,8 +80,6 @@ This guide shows you how to systematically find good MotiQ 3D Analyzer settings 
    <br>
    <img src="https://user-images.githubusercontent.com/27991883/216014389-6008eae7-f278-4b96-aa48-cae70cb78513.PNG" width = 200>
 </p>
-
-7. If you plan to automatically detect cells in the image (without using MotiQ Cropper), go on at step 11. Otherwise go on reading here.
 
 8. Estimate how many pixels/voxels the smallest particles belonging to a cell that you cropped out have. Try to find a branch that is small or not connected to the cell soma and count how many pixels / voxels it contains. Note down the value and estimate also the pixel / voxel numbers of other branches.
 
@@ -89,11 +91,57 @@ This guide shows you how to systematically find good MotiQ 3D Analyzer settings 
 </p>
 
 9. Now compare the values for the particles measured in step 7 (these are the particles you do not aim to include into your analysis) to the values measured in step 8 (these are the particles you aim to include since they belong to the cell). Then find a value that clearly distinguishes the two types of particles and note it down to be used in the MotiQ setting here: ![image](https://user-images.githubusercontent.com/27991883/216064835-6518b6b1-9b0b-4866-8d0b-1a74b0c57f86.png).
-Also note down to disable the following checkbox in MotiQ (for when and how to use this box see Note 1 below): 
+Also note down to disable the following checkbox in MotiQ (for when and how to use this box see [Note 1](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-3D-Analyzer-Settings#note-1-when-to-use-the-option-excluding-all-particles-but-the-largest-one) below): 
 ![image](https://user-images.githubusercontent.com/27991883/216065270-12ab1d9e-872e-41f8-a08e-dc5159a49626.png)
-As a calculation example for the screenshots provided above: The particles to be included were maximally 19 px large and the particles to be included were at least 46 px large. Thus, we select a threshold of 40 px since that seems to clearly remove too small particles while keeping small branch pieces.
 
-10. Now proceed to step XXX to test the settings in MotiQ 3D Analyzer.
+<p><i>As a calculation example for the screenshots provided above: The particles to be included were maximally 19 px large and the particles to be included were at least 46 px large. Thus, we select a threshold of 40 px since that seems to clearly remove too small particles while keeping small branch pieces.</i></p>
+
+10. Now that we have gauged the particle analyzer settings to start with, we will verify how well they perform in MotiQ 3D Analyzer.
+
+11. Launch FIJI (if already open, close it and relaunch it again). 
+
+12. Open one, or ideally, multiple example output images from MotiQ thresholder in your data set, by drag and drop into the FIJI / ImageJ status bar.
+
+13. Launch MotiQ 3D Analyzer via Plugins > MotiQ > MotiQ 3D Analyzer...
+
+14. In the settings dialog, select at "Process" "all open images", enter the settings for particle filtering that you gauged. All other settings are not relevant for our test and can be left at default parameters.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216259463-ced38bf8-6412-4447-b692-a3628714000e.png" width = 500>
+</p>
+
+15. Run MotiQ 3D Analyzer by clicking "OK" and wait for the processing to be finished.
+
+16. Go into the output folder that was generated (ending _M3D). In case you are missing files ending with -3D (to read about the reason see [this wiki post](https://github.com/hansenjn/MotiQ/wiki/3D-visualizations-missing)), skip step 17 and validate the results only as described in step 18.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216262279-304c5e41-46ad-4bef-86b8-f554d72b1d51.png" width = 800>
+</p>
+
+17. Open the file "M3D_RP...-3D.tif" (the number behind RP in the filename indicates the size threshold that you applied and may look different for you) and check whether you see any particles that may not belong to the cell (blue arrows in screenshot).
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216264020-f3faf1c1-2522-47ce-86da-2d38c77a1d31.png" width = 600>
+</p>
+
+18. Open the non-3D file "M3D_RP...tif" and create the display with red background as described in steps 4 and 5. Now also open the original cropped image with ending CUT_<date>_<time>_X<...>_Y<...>.tif next to it. For better seeing small particles you might need to adjust the display of intensity values - go to Image > Adjust > Brightness / Contrast at drag down the maximum in case you have a hard time seeing low intensity branches. Watch out for the particles you want to verify (see step 17) or if you skipped step 17 watch out for small particles that are detected by MotiQ 3D Analyzer but are not belonging to the cell. Verify whether they belong to the cell or not.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216266014-742edee8-ece7-4e97-9587-7db4564eb151.png" width = 800>
+   <br>
+   <i>To better show that these particles are not connected to the cell and could be something else (maybe antibody aggregates?) we show here the different consecutive planes. When passing those this becomes clearer.</i>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/216268149-5bc51b66-5093-427f-b75c-ab08a5b080c9.png" width = 600>
+   <img src="https://user-images.githubusercontent.com/27991883/216268153-c8459ba3-d283-4bb3-8bc9-b068d70bd899.png" width = 600>
+</p>
+
+19. 
+
+---
+
+
+
+### Step B.2 Find _Particle Filtering_ settings for images that were not cropped
 
 11. Since you aim to not use MotiQ Cropper but to automatically detect the individual cells, we need to find a size threshold to be used in this filtering step that excludes all small background particles or branches coming from cells mainly localized outside of the stack. First we estimate how big a cell soma is. Focus on a cell soma and estimate its width, height, and depth (number of z slices it spans) in pixels and compute the volume of a box containing the soma (width in px x height in px x depth in px).
 
@@ -133,7 +181,29 @@ As a calculation example for the screenshots provided above: The particles to be
    <i>Now these values allow us to gauge the rough size of a cell that is not fully in the stack: <b>At least</b> 35 x 16 x 10 = 5600 px.</i>
 </p>
 
-To be continued.
+14. Now compare the values for the particles measured in step 12 (these are the particles you aim to include since they belong to complete cells) to the particles measured in step 13 (these are the particles you do not aim to include into your analysis) and decide on a "size threshold" for particles to be excluded and particles to be included. Note this threshold value down to be used in the _MotiQ 3D Analyzer_ setting here: ![image](https://user-images.githubusercontent.com/27991883/216064835-6518b6b1-9b0b-4866-8d0b-1a74b0c57f86.png).
+Also note down to disable the following checkbox in the settings dialog of _MotiQ 3D Analyzer_ (for when and how to use this box see [Note 1](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-3D-Analyzer-Settings#note-1-when-to-use-the-option-excluding-all-particles-but-the-largest-one) below): 
+![image](https://user-images.githubusercontent.com/27991883/216065270-12ab1d9e-872e-41f8-a08e-dc5159a49626.png)
+
+<p align="center">
+   <i>In the example above we gauged a voxel number of about 24000 px for cells completely in the stack and of about 5600 px for cells incompletely in the stack. Based on these values we would select a size threshold somewhere in the model, e.g., 15000 px, to filter the particles in the image and exclude incomplete cells. Ideally we would have performed a few more measurements to better decide on the threshold.</i>
+</p>
+
+15. Now that we have gauged the particle analyzer settings to start with, we will verify how well they perform in MotiQ 3D Analyzer.
+
+16. Launch FIJI (if already open, close it and relaunch it again). 
+
+17. Open one, or ideally, multiple example output images from MotiQ thresholder in your data set, by drag and drop into the FIJI / ImageJ status bar.
+
+18. Launch MotiQ 3D Analyzer via Plugins > MotiQ > MotiQ 3D Analyzer...
+
+19. In the settings dialog, select at "Process" "all open images", enter the settings for particle filtering that you gauged. All other settings are not relevant for our test and can be left at default parameters.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/216259463-ced38bf8-6412-4447-b692-a3628714000e.png" width = 800>
+</p>
+
+20. Run MotiQ 3D Analyzer by clicking "OK" and wait for the processing to be finished.
 
 ---
 
