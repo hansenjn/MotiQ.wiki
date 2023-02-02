@@ -391,4 +391,15 @@ to avoid overwriting of the previously generated test output and to be able to c
 
 ## Additional notes
 ### Note 1: When to use the option excluding all particles but the largest one?
-To be written soon
+The option ![image](https://user-images.githubusercontent.com/27991883/216310834-fd192293-394e-4f70-b507-bd0258bfb5e0.png) is helpful to be used when you are analyzing images of which you know that you always have maximum one intact cell in the image. This can be e.g. the case when you conducted targeted imaging: you always selected one cell to be of interest and tried to acquire only a bounding box around this cell. Another use case for this option is if you want to accelerate cell selection and do more "sloppy" cropping with MotiQ Cropper. You might  have selected specific cells of interest using MotiQ Cropper just by a coarse ROI. In that case this option may allow you to just consider the largest cell in the cropped image.
+
+There is however one Caveat to consider: This approach only works if the imaging and segmentation approach are excellent, meaning that neither the particles of two neighbored cells are fused nor due to low signal-to-noise-ratio a cell may be "bursted" into multiple particles belonging to the same cell (for more details and screenshots see in particular [section B.2](https://github.com/hansenjn/MotiQ/wiki/Find-MotiQ-3D-Analyzer-Settings#step-b2-find-particle-filtering-settings-for-images-that-were-not-cropped) above).
+
+Here are two example images. The left image stems from an in vitro 3D culture experiment with sparsely seeded cells where anyways only one cell per image was acquired. In the right image the cell with the lower cell body is actually at the image border on the top slice. The imaging was conducted with the aim to acquire the cell in the center only.
+
+<p align="center">
+   <i>Left: Example output folder name when not including analysis date and time in the file name. Right: Example output folder name when including analysis date and time in the file name.</i><br>
+   <img src="https://user-images.githubusercontent.com/27991883/216312518-e0d6cd31-df25-449f-b7c4-4d57f74a8aed.png" width = 1000>
+</p>
+
+
