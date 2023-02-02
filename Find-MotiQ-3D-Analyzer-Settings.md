@@ -277,7 +277,17 @@ Also note down to disable the following checkbox in the settings dialog of _Moti
 ---
 
 ## Step C: Find out the settings nested under _Calculation_
-To be written
+
+1. If you do not analyze time-lapse images the setting ![image](https://user-images.githubusercontent.com/27991883/216292967-3e2bda35-d48c-478d-9135-741b7bfa827a.png) is obsolete for you. Note down to just leave the default value in this field.
+
+2. If you are analyzing time-lapse images you need to select setting ![image](https://user-images.githubusercontent.com/27991883/216292967-3e2bda35-d48c-478d-9135-741b7bfa827a.png) based on your study design. This parameter defines how many time-points are jointly investigated to calculate "longer-term"-kinetics output parameters for the movements, such as the "directionality" or "scanning activity". If you are conducting experiments where you add substance or set stimuli and thus have a certain amount of baseline frames before the stimuli, and then follow-up recording you should select a parameter here that covers exactly the number of baseline frames. Thereby, you will get a value for the baseline and a value / multiple values for the during stimulus/post-stimulus time. If you are not conducting such experiments were something changes over time you may pick a value that either covers the entire time-series or for long time-series that covers only a part of the time series (in that case you would get measurements at multiple steps of the measurement). In the latter it may be advised to select a value that leaves no rest when you divide the number of frames of your recording through this value.
+
+<p align="center">
+   <i>Example 1: In my data-set, I always recorded 6 frames at baseline conditions and then wash in substance X and continue recording for 20 more frames. In this case I would pick a value for "#time-steps grouped for long-term analysis" of 6.<br>Example 2: In my data-set, I just acquire 11 frames to estimate the motility. There is no changes to be expected during the time of analysis. In this case I would pick a value for "#time-steps grouped for long-term analysis" of 11, which covers the entire time series.<br>Example 3: In my data-set, I acquire 120 frames with a frame-interval of 1 min, so this is a long-term recording. In this case I would pick a value for "#time-steps grouped for long-term analysis" of 10 or 20, since when using higher values or a value covering the whole time-span I might not see any directional movement or scanning activity in the results since the cell might have returned to its original position even though it would be actually quite active.</i>
+</p>
+
+3. 
+
 
 ---
 
