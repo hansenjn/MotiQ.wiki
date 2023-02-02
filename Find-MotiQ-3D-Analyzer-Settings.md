@@ -350,7 +350,7 @@ Also note down to disable the following checkbox in the settings dialog of _Moti
    <i>We see that the processes follow the overall process tree.</i><br>
    <img src="https://user-images.githubusercontent.com/27991883/216302414-0bf0fa82-0eb3-4564-a852-3de37664ccad.png" width = 800>
    <br><br><i>However we also see that few very fine short processes are missed out.</i>
-   <br><img src="https://user-images.githubusercontent.com/27991883/216302955-c312091a-0f02-452b-9426-589106018961.png" width = 800>
+   <br><img src="https://user-images.githubusercontent.com/27991883/216302955-c312091a-0f02-452b-9426-589106018961.png" width = 400>
 </p>
 
 15. In case you see that fine processes are missed out you may try to obtain a finer process tree by reducing the parameter 
@@ -380,7 +380,14 @@ to avoid overwriting of the previously generated test output and to be able to c
 ---
 
 ## Step D: Find out the settings nested under _Output_
-To be written
+1. Select the number format based on the number format that your table calculation software prefers / your post-hoc analysis prefers. E.g., if your OS is using "," as a decimal separator, you may think about selecting ![image](https://user-images.githubusercontent.com/27991883/216309216-1602f76c-5779-4b3b-983a-931e8506359a.png) - otherwise, better keep the setting as is (![image](https://user-images.githubusercontent.com/27991883/216309347-a87ff719-c434-454a-a5d4-06f98c7c6543.png)).
+
+2. Unless you check ![image](https://user-images.githubusercontent.com/27991883/216309540-524f9fc1-6c2d-4385-a913-93e872f650c8.png) _MotiQ 3D Analyzer_ will automatically overwrite any analysis of the same image in the same folder. In case you are repeating an analysis you may check this option and in turn, _MotiQ 3D Analyzer_ will not overwrite an existing analysis and instead create a folder and files containing the date and time of analysis. Otherwise just leave this checkbox unchecked to avoid that all filenames get extremely long.
+
+<p align="center">
+   <i>Left: Example output folder name when not including analysis date and time in the file name. Right: Example output folder name when including analysis date and time in the file name.</i><br>
+   <img src="https://user-images.githubusercontent.com/27991883/216309840-6503d03c-8e8c-4f14-9182-03a7c64b0831.png" width = 800>
+</p>
 
 ## Additional notes
 ### Note 1: When to use the option excluding all particles but the largest one?
