@@ -1,4 +1,3 @@
-# Editing segmented images manually
 <p align="center">
   <i>This guide was written on March 04, 2023.</i>
 </p>
