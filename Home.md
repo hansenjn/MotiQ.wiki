@@ -14,3 +14,4 @@ _Please note that the MotiQ wiki is a lively platform and more content and funct
 
 ## Tips and tricks
 - Can I manually edit a segmented image output by _MotiQ Thresholder_? Yes! And, when working with cropped cells (using _MotiQ Cropper_), it can be more time efficient to manually remove a falsely-detected particle from a segmented image than to repeat cropping and segmentation. Explanations provided [here](https://github.com/hansenjn/MotiQ/wiki/Editing-segmented-images-manually).
+- Can I use the ROIs logged by _MotiQ Cropper_ to repeat the cropping (eventually with slight modifications)? Yes! Explanations provided [here](https://github.com/hansenjn/MotiQ/wiki/Repeat-cropping-with-MotiQ_Cropper).
