@@ -11,3 +11,6 @@ _Please note that the MotiQ wiki is a lively platform and more content and funct
 
 ## Troubleshooting and problems
 - _MotiQ 3D Analyzer_ reports `No 3D visualization generated`.... What to do now? Answers and explanations provided [here](https://github.com/hansenjn/MotiQ/wiki/3D-visualizations-missing).
+
+## Tips and tricks
+- Can I manually edit a segmented image output by _MotiQ Thresholder_? Yes! And, when working with cropped cells (using _MotiQ Cropper_), it can be more time efficient to edit a segmented image than to repeat cropping and segmentation. Explanations provided [here](https://github.com/hansenjn/MotiQ/wiki/Editing-segmented-images-manually).
