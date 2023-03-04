@@ -73,4 +73,9 @@ In this guide you will find out how!
 
 15. Now the re-cropping is done. MotiQ Cropper will have generated a new output file in the directory where the original image was stored (as usual).
 
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/27991883/222918616-803b3132-6686-4796-92e1-632702665114.png" width = 300>
+</p>
+
+
 ---
