@@ -48,4 +48,6 @@ Yes, you can do this manually in ImageJ or FIJI. In this guide you will find out
 
 10. Save the image under a new filename (to log that you manually edited the image) by going to the menu entry File > Save As > Tiff..., selecting a new name (e.g., the old filename + the suffix "_ed" (for "edited")), and confirming the saving process.
 
+11. Close the image in FIJI.
+
 ---
