@@ -43,9 +43,9 @@ In this guide you will find out how!
    <img src="https://user-images.githubusercontent.com/27991883/222916927-58b085e7-e41b-4be1-9581-ac499099b4cb.png" width = 900>
 </p>
 
-8. Eventually modify the ROI if needed and move to the next slice.
+8. Eventually modify the ROI if needed and confirm it to move to the next stack image.
 
-9. Continue the cropping as usual until you reach the last slice to be cropped (read 10. - 11. before you finish the cropping!). Whenever you aim to pull up again an ROI from the previous cropping, select it from the ROI Manager.
+9. Continue the cropping as usual until you reach the last stack image to be processed (read 10. - 14. before you finish the cropping!). During the cropping process, whenever you aim to pull up again an ROI from the previous cropping, select it from the ROI Manager as in 7. - 8.
 
 10. While you re-cropped the cell, the ROI Manager has also logged the newly cropped ROIs. You can see now that the old ROIs and the new ROIs are logged (the old ROIs are the ROIs on the top of the list in the ROI Manager). When you finish the cropping, MotiQ Cropper will save all ROIs from the ROI Manager as the ROI log.
 
@@ -63,11 +63,14 @@ In this guide you will find out how!
 
 <p align="center">
    <img src="https://user-images.githubusercontent.com/27991883/222917438-50a86cc6-4dce-4890-bc44-d5fcdb02c84a.png" width = 900>
+   <br>
+   <img src="https://user-images.githubusercontent.com/27991883/222917595-432c7543-7fa2-4293-ad32-9f5aeaedab41.png" width = 900>
 </p>
 
+13. You will now have to set the ROI for the last stack image. Note that you might see a ROI now that was from the "old" ROIs and does not match. For this last stack image you unfortunately cannot use any "old" ROI. But you may use one of the previously selected "new" ROIs by selecting it in the ROI Manager and then may modify it to fit to the last stack image.
 
+14. Confirm the last ROI.
 
-
-To be continued...
+15. Now the re-cropping is done. MotiQ Cropper will have generated a new output file in the directory where the original image was stored (as usual).
 
 ---
