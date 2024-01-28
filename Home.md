@@ -1,3 +1,5 @@
+# ![MotiQ](https://github.com/hansenjn/MotiQ/blob/master/Webfiles/MotiQ_Logo_inline.png?raw=true) Wiki
+
 Welcome to the MotiQ wiki! In this Wiki, we provide additional guidelines to setup your optimal MotiQ analysis. Find below links to guides for individual topics.
 
 _Please note that the MotiQ wiki is a lively platform and more content and functions of the wiki will be realized in the future!_
