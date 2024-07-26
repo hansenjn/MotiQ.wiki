@@ -400,7 +400,7 @@ There is however one Caveat to consider: This approach only works if the imaging
 Here are two example images. The left image stems from an in vitro 3D culture experiment with sparsely seeded cells where anyways only one cell per image was acquired. In the right image the cell with the lower cell body is actually at the image border on the top slice. The imaging was conducted with the aim to acquire the cell in the center only.
 
 <p align="center">
-   <i>Left: Example output folder name when not including analysis date and time in the file name. Right: Example output folder name when including analysis date and time in the file name.</i><br>
+   <i>Left: in vitro 3D culture experiment with sparsely seeded cells where anyways only one cell per image was acquired. Right: In vivo 3D stack image that was required to record the center cell but that also contains a second cell which is only partially in the field of view (lower cell body).</i><br>
    <img src="https://user-images.githubusercontent.com/27991883/216312518-e0d6cd31-df25-449f-b7c4-4d57f74a8aed.png" width = 1000>
 </p>
 
